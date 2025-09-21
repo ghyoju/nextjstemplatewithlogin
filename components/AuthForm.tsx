@@ -18,8 +18,11 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import CustomInput from "./CustomInput";
-import { authFormSchema } from "@/lib/utils";
+import { authFormSchema, logEnvironmentVariables } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
+import { getLoggedInUser, signIn, signUp } from "@/lib/actions/user.actions";
+import { useRouter } from "next/navigation";
+import PlaidLink from "./PlaidLink";
 
 const formSchema = z.object({
   username: z.string().min(2, {
@@ -29,26 +32,66 @@ const formSchema = z.object({
 });
 
 const AuthForm = ({ type }: { type: string }) => {
+  const router = useRouter();
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+
   const formSchema = authFormSchema(type);
+
   // 1. Define your form.
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {
-      email: "",
-      password: "",
-    },
   });
 
   // 2. Define a submit handler.
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // Do something with the form values.
+  const onSubmit = async (data: z.infer<typeof formSchema>) => {
+    // Do something with the form data.
     // ✅ This will be type-safe and validated.
+    console.log("inside onSubmit 1");
     setIsLoading(true);
-    console.log(values);
-    setIsLoading(false);
-  }
+
+    try {
+      //Signup with Appwrite and Create plaid link token
+      if (type === "sign-up") {
+        console.log("inside onSubmit 2, creating userData");
+        const userData = {
+          firstName: data.firstName!,
+          lastName: data.lastName!,
+          address1: data.address1!,
+          city: data.city!,
+          state: data.state!,
+          postalCode: data.postalCode!,
+          ssn: data.ssn!,
+          dateOfBirth: data.dateOfBirth!,
+          email: data.email,
+          password: data.password,
+        };
+
+        console.log("inside onSubmit 2, calling signup with userData");
+        const newUser = await signUp(userData);
+        setUser(newUser);
+      } else {
+        console.log(
+          "inside onSubmit 2, calling signin with email/password" +
+            data.email +
+            " " +
+            data.password
+        );
+        const response = await signIn({
+          email: data.email,
+          password: data.password,
+        });
+        console.log(response);
+        //setUser(response);
+        const loggedIn = await getLoggedInUser();
+        if (response) router.push("/");
+      }
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   return (
     <section className="auth-form">
@@ -76,7 +119,9 @@ const AuthForm = ({ type }: { type: string }) => {
         </div>
       </header>
       {user ? (
-        <div className="flex flex-col gap-4">{/* Plaid Link */}</div>
+        <div className="flex flex-col gap-4">
+          <PlaidLink user={user} variant="primary" />
+        </div>
       ) : (
         <>
           <Form {...form}>
@@ -148,7 +193,7 @@ const AuthForm = ({ type }: { type: string }) => {
                 placeholder="Enter password"
               />
               <div className="flex flex-col gap-4">
-                <Button type="submit" disabled={isLoading} className="form-btn">
+                <Button type="submit" className="form-btn">
                   {isLoading ? (
                     <>
                       <Loader2 size={20} className="animate-spin" /> &nbsp;

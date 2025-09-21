@@ -4,4 +4,4 @@ const MyBank = () => {
   return <div>MyBank</div>;
 };
 
-export default MyBanks;
+export default MyBank;

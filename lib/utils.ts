@@ -216,14 +216,32 @@ export const authFormSchema = (type:string)=>z.object({
   //sign-up
   firstName:type==='sign-in'? z.string().optional(): z.string().min(2),
   lastName: type==='sign-in'? z.string().optional():z.string().min(2),
-  address1: type==='sign-in'? z.string().optional():z.string().min(50),
+  address1: type==='sign-in'? z.string().optional():z.string().max(50),
+  city: type==='sign-in'? z.string().optional():z.string().max(50),
   state: type==='sign-in'? z.string().optional():z.string().min(2).max(2),
   postalCode: type==='sign-in'? z.string().optional():z.string().min(2).max(6),
   dateOfBirth: type==='sign-in'? z.string().optional():z.string().min(2),
   ssn: type==='sign-in'? z.string().optional():z.string().min(2),
 
   //both
-  email: z.string().email(),
+  email: z.email(),
   password: z.string().min(8),
 });
 
+
+export function logEnvironmentVariables() {
+  const envVars = process.env;
+
+  console.log('SERVER All env vars:', process.env);
+  Object.entries(envVars).map(([key, value]) => (
+    console.log('---------'+key +''+ value)))
+  
+
+
+  console.log('serverside logging START');
+    console.log(process.env.APPWRITE_ENDPOINT);
+    console.log(process.env.APPWRITE_PROJECT);
+    console.log(process.env.APPWRITE_KEY);
+    console.log(process.env.APPWRITE_DATABASE_ID);
+    console.log('serverside logging END');
+}
