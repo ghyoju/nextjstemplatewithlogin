@@ -1,6 +1,7 @@
 "use server";
 
 import { Client } from "dwolla-v2";
+import { parseStringify } from './../utils';
 
 const getEnvironment = (): "production" | "sandbox" => {
   const environment = process.env.DWOLLA_ENV as string;
@@ -34,9 +35,6 @@ export const createFundingSource = async (
         plaidToken: options.plaidToken,
       })
       .then((res) => res.headers.get("location"));
-
-
-      
   } catch (err) {
     console.error("Creating a Funding Source Failed: ", err);
   }
@@ -113,5 +111,29 @@ export const addFundingSource = async ({
     return await createFundingSource(fundingSourceOptions);
   } catch (err) {
     console.error("Transfer fund failed: ", err);
+  }
+};
+
+// Create a Dwolla Balance Source using a Plaid Processor Token
+export const getBalanceSourceUrl = async (
+  dwollaCustomerId: string
+) => {
+  try {
+    // Retrieve user's balance funding source URL
+    try {
+      const fundingSourcesResponse = await dwollaClient.get(`customers/${dwollaCustomerId}/funding-sources`);
+      try {
+        const fundingSources = fundingSourcesResponse.body._embedded["funding-sources"];
+        const balanceSource = fundingSources.find((source: { type: string; }) => source.type === "balance");
+        return balanceSource?._links.balance?.href
+      } catch (error) {
+        console.error('Error accessing balance node:', error);
+        return null;
+      }
+    } catch (error) {
+      console.error('**************Error Occurred while getting fundingSourcesResponse', error)
+    }
+  } catch (err) {
+    console.error("Getting Balance Source Failed: ", err);
   }
 };

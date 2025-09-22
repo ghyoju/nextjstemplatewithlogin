@@ -1,6 +1,6 @@
 // src/lib/server/appwrite.js
 "use server";
-import { Client, Account, Databases, Users } from "node-appwrite";
+import { Client, Account, Databases, Users, TablesDB } from "node-appwrite";
 import { cookies } from "next/headers";
 
 export async function createSessionClient() {
@@ -22,7 +22,9 @@ export async function createSessionClient() {
   };
 }
 
+
 export async function createAdminClient() {
+
   const client = new Client()
     .setEndpoint(process.env.APPWRITE_ENDPOINT!)
     .setProject(process.env.APPWRITE_PROJECT!)
@@ -37,6 +39,9 @@ export async function createAdminClient() {
     },
     get users() {
       return new Users(client);
+    },
+    get tablesDB() {
+      return new TablesDB(client);
     },
   };
 }

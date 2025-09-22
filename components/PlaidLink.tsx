@@ -11,6 +11,7 @@ import {
   createLinkToken,
   exchangePublicToken,
 } from "@/lib/actions/user.actions";
+
 const PlaidLink = ({ user, variant }: PlaidLinkProps) => {
   const router = useRouter();
   const [token, setToken] = useState("");
@@ -18,7 +19,10 @@ const PlaidLink = ({ user, variant }: PlaidLinkProps) => {
   useEffect(() => {
     const getLinkToken = async () => {
       const data = await createLinkToken(user);
-      setToken(data?.linkToken);
+      if (data?.linkToken) {
+        setToken(data.linkToken);
+      }
+
     };
 
     getLinkToken();
@@ -26,6 +30,7 @@ const PlaidLink = ({ user, variant }: PlaidLinkProps) => {
 
   const onSuccess = useCallback<PlaidLinkOnSuccess>(
     async (public_token: string) => {
+      console.log('inside onSuccess:user:' + JSON.stringify(user))
       await exchangePublicToken({
         publicToken: public_token,
         user,
@@ -43,14 +48,18 @@ const PlaidLink = ({ user, variant }: PlaidLinkProps) => {
 
   return (
     <>
-      {variant === "primary" ? (
-        <Button className="plaidlink-primary" onClick={() => open}>
-          Connect Bank
-        </Button>
-      ) : variant === "ghost" ? (
-        <Button>Connect Bank</Button>
+      {token ? (
+        variant === "primary" ? (
+          <Button className="plaidlink-primary" onClick={() => open()}>
+            Connect Bank
+          </Button>
+        ) : variant === "ghost" ? (
+          <Button>Connect Bank</Button>
+        ) : (
+          <Button>Connect Bank</Button>
+        )
       ) : (
-        <Button>Connect Bank</Button>
+        <Button disabled>Loading...</Button>
       )}
     </>
   );

@@ -34,6 +34,7 @@ const Home = async () => {
           transactions={[]}
           banks={[{ currentBalance: 123.23 }, { currentBalance: 500 }]}
         />
+
       </section>
     </>
   );

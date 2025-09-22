@@ -44,7 +44,7 @@ declare type User = {
   userId: string;
   dwollaCustomerUrl: string;
   dwollaCustomerId: string;
-  name:string;
+  name: string;
   firstName: string;
   lastName: string;
   address1: string;
@@ -224,7 +224,7 @@ declare interface TotlaBalanceBoxProps {
 
 declare interface FooterProps {
   user: User;
-  type:'mobile' | 'desktop'
+  type: 'mobile' | 'desktop'
 }
 
 declare interface RightSidebarProps {
@@ -327,6 +327,7 @@ declare interface createBankAccountProps {
   accountId: string;
   bankId: string;
   fundingSourceUrl: string;
+  balanceSourceUrl: string;
   sharableId: string;
 }
 

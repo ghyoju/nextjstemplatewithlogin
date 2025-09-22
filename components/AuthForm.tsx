@@ -47,13 +47,11 @@ const AuthForm = ({ type }: { type: string }) => {
   const onSubmit = async (data: z.infer<typeof formSchema>) => {
     // Do something with the form data.
     // ✅ This will be type-safe and validated.
-    console.log("inside onSubmit 1");
     setIsLoading(true);
 
     try {
       //Signup with Appwrite and Create plaid link token
       if (type === "sign-up") {
-        console.log("inside onSubmit 2, creating userData");
         const userData = {
           firstName: data.firstName!,
           lastName: data.lastName!,
@@ -67,23 +65,18 @@ const AuthForm = ({ type }: { type: string }) => {
           password: data.password,
         };
 
-        console.log("inside onSubmit 2, calling signup with userData");
         const newUser = await signUp(userData);
         setUser(newUser);
       } else {
-        console.log(
-          "inside onSubmit 2, calling signin with email/password" +
-            data.email +
-            " " +
-            data.password
-        );
+
         const response = await signIn({
           email: data.email,
           password: data.password,
         });
-        console.log(response);
         //setUser(response);
-        const loggedIn = await getLoggedInUser();
+        const loggeduserIn = await getLoggedInUser();
+        setUser(loggeduserIn);
+
         if (response) router.push("/");
       }
     } catch (error) {
@@ -148,6 +141,12 @@ const AuthForm = ({ type }: { type: string }) => {
                     name="address1"
                     label="Address"
                     placeholder="Enter Address"
+                  />
+                  <CustomInput
+                    form={form}
+                    name="city"
+                    label="City"
+                    placeholder="Enter City"
                   />
                   <div className="flex gap-4">
                     <CustomInput

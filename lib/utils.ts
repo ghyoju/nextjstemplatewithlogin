@@ -212,20 +212,20 @@ export const authFormSchema = z.object({
 });
 */
 
-export const authFormSchema = (type:string)=>z.object({
+export const authFormSchema = (type: string) => z.object({
   //sign-up
-  firstName:type==='sign-in'? z.string().optional(): z.string().min(2),
-  lastName: type==='sign-in'? z.string().optional():z.string().min(2),
-  address1: type==='sign-in'? z.string().optional():z.string().max(50),
-  city: type==='sign-in'? z.string().optional():z.string().max(50),
-  state: type==='sign-in'? z.string().optional():z.string().min(2).max(2),
-  postalCode: type==='sign-in'? z.string().optional():z.string().min(2).max(6),
-  dateOfBirth: type==='sign-in'? z.string().optional():z.string().min(2),
-  ssn: type==='sign-in'? z.string().optional():z.string().min(2),
+  firstName: type === 'sign-in' ? z.string().optional() : z.string().min(2).default(''),
+  lastName: type === 'sign-in' ? z.string().optional() : z.string().min(2).default(''),
+  address1: type === 'sign-in' ? z.string().optional() : z.string().max(50).default(''),
+  city: type === 'sign-in' ? z.string().optional() : z.string().max(50).default(''),
+  state: type === 'sign-in' ? z.string().optional() : z.string().min(2).max(2).default(''),
+  postalCode: type === 'sign-in' ? z.string().optional() : z.string().min(2).max(6).default(''),
+  dateOfBirth: type === 'sign-in' ? z.string().optional() : z.string().min(2).default(''),
+  ssn: type === 'sign-in' ? z.string().optional() : z.string().min(2).default(''),
 
   //both
-  email: z.email(),
-  password: z.string().min(8),
+  email: z.email().default(''),
+  password: z.string().min(8).default(''),
 });
 
 
@@ -234,14 +234,14 @@ export function logEnvironmentVariables() {
 
   console.log('SERVER All env vars:', process.env);
   Object.entries(envVars).map(([key, value]) => (
-    console.log('---------'+key +''+ value)))
-  
+    console.log('---------' + key + '' + value)))
+
 
 
   console.log('serverside logging START');
-    console.log(process.env.APPWRITE_ENDPOINT);
-    console.log(process.env.APPWRITE_PROJECT);
-    console.log(process.env.APPWRITE_KEY);
-    console.log(process.env.APPWRITE_DATABASE_ID);
-    console.log('serverside logging END');
+  console.log(process.env.APPWRITE_ENDPOINT);
+  console.log(process.env.APPWRITE_PROJECT);
+  console.log(process.env.APPWRITE_KEY);
+  console.log(process.env.APPWRITE_DATABASE_ID);
+  console.log('serverside logging END');
 }
