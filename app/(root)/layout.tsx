@@ -14,7 +14,7 @@ export default async function RootLayout({
   if (!loggedIn) {
     console.log("No loggedinUser");
   } else {
-    console.log("YEs loggedinUser");
+    console.log("Yes loggedinUser");
   }
   if (!loggedIn) redirect("/sign-in");
   return (
