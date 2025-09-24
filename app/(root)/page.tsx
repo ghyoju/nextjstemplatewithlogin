@@ -1,13 +1,23 @@
 import HeaderBox from "@/components/HeaderBox";
 import RightSidebar from "@/components/RightSidebar";
 import TotalBalanceBox from "@/components/TotalBalanceBox";
+import { getAccount, getAccounts } from "@/lib/actions/bank.actions";
 import { getLoggedInUser } from "@/lib/actions/user.actions";
-import { GalleryThumbnails } from "lucide-react";
 import React from "react";
 
-const Home = async () => {
+const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
   const loggedIn = await getLoggedInUser();
-  const envVars = process.env;
+
+  const accounts = await getAccounts({ userId: loggedIn.$id })
+  if (!accounts) return
+  const accountsData = accounts?.data
+  const appwriteItemId = accountsData[0].appwriteItemId
+
+  console.log("^^^^1^^^^^^^^Home accounts", JSON.stringify(accounts));
+  console.log("^^^^2^^^^^^^^Home calling getAccount appwriteItemId", appwriteItemId);
+  const account = await getAccount({ appwriteItemId })
+
+  console.log({ accounts, accountsData })
 
   return (
     <>
@@ -22,17 +32,17 @@ const Home = async () => {
             />
 
             <TotalBalanceBox
-              accounts={[]}
-              totalBanks={1}
-              totalCurrentBalance={1250.35}
+              accounts={accountsData}
+              totalBanks={accounts?.totalBanks}
+              totalCurrentBalance={accounts?.totalCurrentBalance}
             />
           </header>
           TRANSACTIONS
         </div>
         <RightSidebar
           user={loggedIn}
-          transactions={[]}
-          banks={[{ currentBalance: 123.23 }, { currentBalance: 500 }]}
+          transactions={accounts?.transactions}
+          banks={accountsData?.slice(0, 2)}
         />
 
       </section>

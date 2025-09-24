@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
 import Footer from "./Footer";
+import PlaidLink from "./PlaidLink";
 
 const Sidebar = ({ user }: SiderbarProps) => {
   const pathName = usePathname();
@@ -18,10 +19,10 @@ const Sidebar = ({ user }: SiderbarProps) => {
             height={30}
             width={30}
             src="/icons/logo.svg"
-            alt="Horizon Logo"
-            className="size-[24px] max-xl:size-14"
+            alt="Transmittal Logo"
           />
-          <h1 className="sidebar-logo">Horizon</h1>
+
+          <h1 className="sidebar-logo">Transmittal</h1>
         </Link>
         {sidebarLinks.map((item) => {
           const isActive =
@@ -50,9 +51,10 @@ const Sidebar = ({ user }: SiderbarProps) => {
             </Link>
           );
         })}
-        USER
+        <PlaidLink user={user} />
+
       </nav>
-      <Footer user={user} type="mobile" />
+      <Footer user={user} type="desktop" />
     </section>
   );
 };

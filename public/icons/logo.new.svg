@@ -1,0 +1,15 @@
+<svg width="35" height="35" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .circle { fill: #42ABFF; }
+    .note { fill: white; stroke: #42ABFF; stroke-width: 2; }
+    .coin { fill: #42ABFF; }
+  </style>
+  <!-- Emblem Circle -->
+  <circle class="circle" cx="100" cy="100" r="60"/>
+  <!-- Banknotes -->
+  <rect class="note" x="80" y="85" rx="4" ry="4" width="30" height="20" transform="rotate(-10 95 95)"/>
+  <rect class="note" x="90" y="95" rx="4" ry="4" width="30" height="20" transform="rotate(10 105 105)"/>
+  <!-- Coin Symbols -->
+  <circle class="coin" cx="88" cy="95" r="4"/>
+  <circle class="coin" cx="98" cy="105" r="4"/>
+</svg>

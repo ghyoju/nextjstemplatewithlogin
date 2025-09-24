@@ -28,6 +28,7 @@ const dwollaClient = new Client({
 export const createFundingSource = async (
   options: CreateFundingSourceOptions
 ) => {
+
   try {
     return await dwollaClient
       .post(`customers/${options.customerId}/funding-sources`, {
@@ -102,6 +103,10 @@ export const addFundingSource = async ({
     const dwollaAuthLinks = await createOnDemandAuthorization();
 
     // add funding source to the dwolla customer & get the funding source url
+    console.log("addFundingSource dwollaCustomerId:", dwollaCustomerId);
+    console.log("addFundingSource processorToken:", processorToken);
+    console.log("addFundingSource bankName:", bankName);
+    
     const fundingSourceOptions = {
       customerId: dwollaCustomerId,
       fundingSourceName: bankName,
@@ -136,4 +141,20 @@ export const getBalanceSourceUrl = async (
   } catch (err) {
     console.error("Getting Balance Source Failed: ", err);
   }
+};
+
+// Create a Dwolla Balance Source using a Plaid Processor Token
+export const getBalanceAmount = async (
+  balanceSourceUrl: string
+) => {
+  try {
+    const balanceResponse = await dwollaClient.get(balanceSourceUrl)
+    console.log('balanceResponse:' + JSON.stringify(balanceResponse))
+    //console.log('\nbalanceResponse.body:' + JSON.stringify(balanceResponse.body))
+    console.log('\nbalanceResponse.body.balance.value:' + JSON.stringify(balanceResponse.body.balance.value))
+    return balanceResponse.body.balance.value;
+  } catch (error) {
+    console.error('**************Error Occurred while getting balanceAmount', error)
+  }
+
 };

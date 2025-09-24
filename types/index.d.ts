@@ -101,6 +101,7 @@ declare type Bank = {
   bankId: string;
   accessToken: string;
   fundingSourceUrl: string;
+  balanceSourceUrl: string;
   userId: string;
   sharableId: string;
 };

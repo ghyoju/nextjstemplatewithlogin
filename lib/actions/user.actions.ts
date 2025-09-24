@@ -37,15 +37,16 @@ export const signIn = async ({ email, password }: signInProps) => {
   try {
     const { account } = await createAdminClient();
     const session = await account.createEmailPasswordSession(email, password);
-
     cookies().set("appwrite-session", session.secret, {
       path: "/",
       httpOnly: true,
       sameSite: "strict",
       secure: true,
     });
-    //const user = await getUserInfo({ userId: session.userId }) 
-    return parseStringify(session)
+
+    const user = await getUserInfo({ userId: session.userId })
+    return parseStringify(user)
+
   } catch (error) {
     console.error('An error occurred while signin:', error)
   }
@@ -68,8 +69,9 @@ export const signUp = async (userData: SignUpParams) => {
 
     if (!newUserAccount) throw new Error('Error creating DWOLLA customer')
 
-    const dwollaCustomerId = extractCustomerIdFromUrl(dwollaCustomerUrl);
+    const dwollaCustomerId = extractCustomerIdFromUrl(dwollaCustomerUrl!);
 
+    console.log("signup newUserAccount.$id", newUserAccount.$id);
     const newUser = await databases.createDocument(
       '68b88aef001aa4af447c',
       'users',
@@ -142,7 +144,6 @@ export async function logoutAccount() {
 export const createLinkToken = async (user: User) => {
   try {
     console.log('*****Creating LinkToken')
-
     const tokenParams = {
       user: {
         client_user_id: user.$id
@@ -168,19 +169,8 @@ export const createBankAccount = async ({ userId,
   balanceSourceUrl,
   sharableId }: createBankAccountProps) => {
   try {
-
-    console.log('*****inside createBankAccount')
-    console.log('userId' + userId)
-    console.log('bankId' + bankId)
-    console.log('accountId' + accountId)
-    console.log('accessToken' + accessToken)
-    console.log('fundingSourceUrl' + fundingSourceUrl)
-    console.log('balanceSourceUrl' + balanceSourceUrl)
-    console.log('sharableId' + sharableId)
-
     const { databases } = await createAdminClient();
 
-    console.log('*****inside createBankAccount calling cretedocument')
     const { bankAccount } = await databases.createDocument(
       '68b88aef001aa4af447c',
       'banks',
@@ -205,9 +195,7 @@ export const createBankAccount = async ({ userId,
 
 export const exchangePublicToken = async ({ publicToken, user }: exchangePublicTokenProps) => {
   try {
-    console.log('*****exchangePublicToken Entered')
-    console.log('*****exchangePublicToken publicToken:' + publicToken)
-    console.log('*****exchangePublicToken user:' + JSON.stringify(user))
+
     const response = await plaidClient.itemPublicTokenExchange({
       public_token: publicToken
     })
@@ -215,7 +203,7 @@ export const exchangePublicToken = async ({ publicToken, user }: exchangePublicT
     const accessToken = response.data.access_token;
     const itemId = response.data.item_id;
 
-    const accountResponse = await plaidClient.accountsBalanceGet({
+    const accountResponse = await plaidClient.accountsGet({
       access_token: accessToken,
     })
 
@@ -227,13 +215,10 @@ export const exchangePublicToken = async ({ publicToken, user }: exchangePublicT
       processor: 'dwolla' as ProcessorTokenCreateRequestProcessorEnum,
     }
 
-    console.log('*****calling plaidClient.processorTokenCreate');
     const processorTokenResponse = await plaidClient.processorTokenCreate(request);
 
     const processorToken = processorTokenResponse.data.processor_token;
 
-
-    console.log('*****calling addFundingSource');
     const fundingSourceUrl = await addFundingSource({
       dwollaCustomerId: user.dwollaCustomerId,
       processorToken,
@@ -245,7 +230,6 @@ export const exchangePublicToken = async ({ publicToken, user }: exchangePublicT
     const balanceSourceUrl = await getBalanceSourceUrl(user.dwollaCustomerId);
     console.log('Inside Signup after getBalanceSourceUrl:balanceSourceUrl:' + balanceSourceUrl);
 
-    console.log('*****Calling createBankAccount')
     await createBankAccount({
       userId: user.$id,
       bankId: itemId,
@@ -264,5 +248,37 @@ export const exchangePublicToken = async ({ publicToken, user }: exchangePublicT
 
   } catch (error) {
     console.error('An error occurred while creating exchange token:', error)
+  }
+}
+
+export const getBanks = async ({ userId }: getBanksProps) => {
+  try {
+    const { databases } = await createAdminClient();
+
+    const banks = await databases.listDocuments(
+      DATABASE_ID!,
+      BANK_COLLECTION_ID!,
+      [Query.equal('userId', [userId])]
+    )
+
+    return parseStringify(banks.documents);
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+export const getBank = async ({ documentId }: getBankProps) => {
+  try {
+    const { databases } = await createAdminClient();
+
+    const banks = await databases.listDocuments(
+      DATABASE_ID!,
+      BANK_COLLECTION_ID!,
+      [Query.equal('$id', [documentId])]
+    )
+
+    return parseStringify(banks.documents[0]);
+  } catch (error) {
+    console.log(error)
   }
 }

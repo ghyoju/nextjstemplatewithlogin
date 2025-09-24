@@ -24,7 +24,7 @@ export default async function RootLayout({
         <div className="root-layout">
           <Image
             src="/icons/logo.svg"
-            alt="horizon logo"
+            alt="transmittal logo"
             height={34}
             width={34}
           />

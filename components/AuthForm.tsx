@@ -94,10 +94,10 @@ const AuthForm = ({ type }: { type: string }) => {
             height={30}
             width={30}
             src="/icons/logo.svg"
-            alt="Horizon Logo"
+            alt="Transmittal Logo"
           />
           <h1 className="text-26 font-ibm-plex-serif font-bold text-black-1">
-            Horizon
+            Transmittal
           </h1>
         </Link>
         <div className="flex flex-col gap-1 md:gap-3">

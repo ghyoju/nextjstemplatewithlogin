@@ -14,8 +14,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { sidebarLinks } from "@/constants";
 import { usePathname } from "next/navigation";
+import Footer from "./Footer";
+
 
 import { cn } from "@/lib/utils";
+import PlaidLink from "./PlaidLink";
 
 const MobileNav = ({ user }: MobileNavProps) => {
   const pathName = usePathname();
@@ -41,10 +44,10 @@ const MobileNav = ({ user }: MobileNavProps) => {
               height={30}
               width={30}
               src="/icons/logo.svg"
-              alt="Horizon Logo"
+              alt="Transmittal Logo"
             />
             <h1 className="text-26 font-ibm-plex-serif font-bold text-black-1">
-              Horizon
+              Transmittal
             </h1>
           </Link>
           <div className="mobilenav-sheet">
@@ -85,10 +88,10 @@ const MobileNav = ({ user }: MobileNavProps) => {
                     </SheetClose>
                   );
                 })}
-                USER
+                <PlaidLink user={user} />
               </nav>
             </SheetClose>
-            FOOTER
+            <Footer user={user} type="mobile" />
           </div>
         </SheetContent>
       </Sheet>
