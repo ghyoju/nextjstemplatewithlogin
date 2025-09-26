@@ -71,6 +71,7 @@ export const getAccounts = async ({ userId }: getAccountsProps) => {
 // Get one bank account
 
 export const getAccount = async ({ appwriteItemId }: getAccountProps) => {
+
     try {
         // get bank from db
         const bank = await getBank({ documentId: appwriteItemId });
@@ -85,6 +86,7 @@ export const getAccount = async ({ appwriteItemId }: getAccountProps) => {
         const transferTransactionsData = await getTransactionsByBankId({
             bankId: bank.$id,
         });
+
 
         const transferTransactions = transferTransactionsData.documents.map(
             (transferData: Transaction) => ({
@@ -149,7 +151,7 @@ export const getInstitution = async ({
 
         return parseStringify(intitution);
     } catch (error) {
-        console.error("An error occurred while getting the accounts:", error);
+        console.error("An error occurred while getting the institution:", error);
     }
 };
 
@@ -187,7 +189,7 @@ export const getTransactions = async ({
 
         return parseStringify(transactions);
     } catch (error) {
-        console.error("An error occurred while getting the accounts:", error);
+        console.error("An error occurred while getting the transactions:", error);
     }
 };
 
@@ -205,6 +207,7 @@ export const createTransfer = async () => {
             legal_name: "Anne Charleston",
         },
     };
+
     try {
         const transferAuthResponse =
             await plaidClient.transferAuthorizationCreate(transferAuthRequest);

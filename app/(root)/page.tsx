@@ -5,19 +5,17 @@ import { getAccount, getAccounts } from "@/lib/actions/bank.actions";
 import { getLoggedInUser } from "@/lib/actions/user.actions";
 import React from "react";
 
-const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
+const Home = async () => {
   const loggedIn = await getLoggedInUser();
-
+  if (!loggedIn) return
   const accounts = await getAccounts({ userId: loggedIn.$id })
   if (!accounts) return
   const accountsData = accounts?.data
   const appwriteItemId = accountsData[0].appwriteItemId
 
-  console.log("^^^^1^^^^^^^^Home accounts", JSON.stringify(accounts));
-  console.log("^^^^2^^^^^^^^Home calling getAccount appwriteItemId", appwriteItemId);
   const account = await getAccount({ appwriteItemId })
 
-  console.log({ accounts, accountsData })
+  //console.log({ accounts, accountsData })
 
   return (
     <>
@@ -39,13 +37,14 @@ const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
           </header>
           TRANSACTIONS
         </div>
-        <RightSidebar
+        {/* <RightSidebar
           user={loggedIn}
           transactions={accounts?.transactions}
           banks={accountsData?.slice(0, 2)}
-        />
+        /> */}
 
       </section>
+      good morning
     </>
   );
 };

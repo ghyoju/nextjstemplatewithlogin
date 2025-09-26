@@ -31,7 +31,6 @@ const PlaidLink = ({ user, variant }: PlaidLinkProps) => {
 
   const onSuccess = useCallback<PlaidLinkOnSuccess>(
     async (public_token: string) => {
-      console.log('inside onSuccess:user:' + JSON.stringify(user))
       await exchangePublicToken({
         publicToken: public_token,
         user,

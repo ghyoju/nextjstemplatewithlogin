@@ -101,7 +101,6 @@ export const signUp = async (userData: SignUpParams) => {
     }*/
 
 
-    //console.log('Inside Signup after creating Session');
     const session = await account.createEmailPasswordSession(userData.email, userData.password);
     cookies().set("appwrite-session", session.secret, {
       path: "/",
@@ -143,13 +142,12 @@ export async function logoutAccount() {
 
 export const createLinkToken = async (user: User) => {
   try {
-    console.log('*****Creating LinkToken')
     const tokenParams = {
       user: {
         client_user_id: user.$id
       },
       client_name: `${user.firstName} ${user.lastName}`,
-      products: ['auth'] as Products[],
+	  products: ['auth', 'transactions'] as Products[],
       language: 'en',
       country_codes: ['US'] as CountryCode[],
     }
@@ -276,6 +274,25 @@ export const getBank = async ({ documentId }: getBankProps) => {
       BANK_COLLECTION_ID!,
       [Query.equal('$id', [documentId])]
     )
+
+    return parseStringify(banks.documents[0]);
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+
+export const getBankByAccountId = async ({ accountId }: getBankByAccountIdProps) => {
+  try {
+    const { databases } = await createAdminClient();
+
+    const banks = await databases.listDocuments(
+      DATABASE_ID!,
+      BANK_COLLECTION_ID!,
+      [Query.equal('accountId', [accountId])]
+    )
+
+    if (banks.total !== 1) return null;
 
     return parseStringify(banks.documents[0]);
   } catch (error) {

@@ -11,8 +11,8 @@ const {
 
 export const createTransaction = async (transaction: CreateTransactionProps) => {
   try {
+    console.log('Creating transaction:', transaction);
     const { databases } = await createAdminClient();
-
     const newTransaction = await databases.createDocument(
       DATABASE_ID!,
       TRANSACTION_COLLECTION_ID!,
@@ -32,6 +32,7 @@ export const createTransaction = async (transaction: CreateTransactionProps) => 
 
 export const getTransactionsByBankId = async ({ bankId }: getTransactionsByBankIdProps) => {
   try {
+
     const { databases } = await createAdminClient();
 
     const senderTransactions = await databases.listDocuments(

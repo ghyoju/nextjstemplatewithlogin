@@ -296,7 +296,7 @@ declare interface CreateFundingSourceOptions {
 
 declare interface CreateTransactionProps {
   name: string;
-  amount: string;
+  amount: number;
   senderId: string;
   senderBankId: string;
   receiverId: string;

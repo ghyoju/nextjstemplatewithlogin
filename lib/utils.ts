@@ -228,20 +228,3 @@ export const authFormSchema = (type: string) => z.object({
   password: z.string().min(8).default(''),
 });
 
-
-export function logEnvironmentVariables() {
-  const envVars = process.env;
-
-  console.log('SERVER All env vars:', process.env);
-  Object.entries(envVars).map(([key, value]) => (
-    console.log('---------' + key + '' + value)))
-
-
-
-  console.log('serverside logging START');
-  console.log(process.env.APPWRITE_ENDPOINT);
-  console.log(process.env.APPWRITE_PROJECT);
-  console.log(process.env.APPWRITE_KEY);
-  console.log(process.env.APPWRITE_DATABASE_ID);
-  console.log('serverside logging END');
-}
