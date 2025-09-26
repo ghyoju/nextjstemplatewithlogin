@@ -209,8 +209,10 @@ declare interface AuthFormProps {
 declare interface BankDropdownProps {
   accounts: Account[];
   setValue?: UseFormSetValue<any>;
+  destinationObject?: string;
   otherStyles?: string;
 }
+
 
 declare interface BankTabItemProps {
   account: Account;
@@ -221,6 +223,11 @@ declare interface TotlaBalanceBoxProps {
   accounts: Account[];
   totalBanks: number;
   totalCurrentBalance: number;
+}
+
+
+declare interface WalletBalanceBoxProps {
+  walletBalance: number;
 }
 
 declare interface FooterProps {
@@ -270,6 +277,14 @@ declare interface PaymentTransferFormProps {
   accounts: Account[];
 }
 
+declare interface LoadWalletFormProps {
+  accounts: Account[];
+}
+
+declare interface LoadBankFormProps {
+  accounts: Account[];
+}
+
 // Actions
 declare interface getAccountsProps {
   userId: string;
@@ -295,7 +310,7 @@ declare interface CreateFundingSourceOptions {
 }
 
 declare interface CreateTransactionProps {
-  name: string;
+  note: string;
   amount: number;
   senderId: string;
   senderBankId: string;

@@ -1,8 +1,10 @@
 import HeaderBox from "@/components/HeaderBox";
 import RightSidebar from "@/components/RightSidebar";
 import TotalBalanceBox from "@/components/TotalBalanceBox";
+import WalletBalanceBox from "@/components/WalletBalanceBox";
 import { getAccount, getAccounts } from "@/lib/actions/bank.actions";
 import { getLoggedInUser } from "@/lib/actions/user.actions";
+import { Wallet } from "lucide-react";
 import React from "react";
 
 const Home = async () => {
@@ -33,6 +35,10 @@ const Home = async () => {
               accounts={accountsData}
               totalBanks={accounts?.totalBanks}
               totalCurrentBalance={accounts?.totalCurrentBalance}
+            />
+
+            <WalletBalanceBox
+              walletBalance={accountsData[0].balanceAmount}
             />
           </header>
           TRANSACTIONS

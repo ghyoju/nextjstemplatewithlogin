@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import React from "react";
 import Footer from "./Footer";
 import PlaidLink from "./PlaidLink";
+import SimulateSandbox from "./SimulateSandbox";
 
 const Sidebar = ({ user }: SiderbarProps) => {
   const pathName = usePathname();
@@ -51,7 +52,9 @@ const Sidebar = ({ user }: SiderbarProps) => {
             </Link>
           );
         })}
-        <PlaidLink user={user} />
+        {/* <PlaidLink user={user} /> */}
+        <SimulateSandbox />
+
 
       </nav>
       <Footer user={user} type="desktop" />

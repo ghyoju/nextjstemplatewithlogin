@@ -16,12 +16,17 @@ export const sidebarLinks = [
   // },
   {
     imgURL: "/icons/money-send.svg",
-    route: "/payment-transfer",
-    label: "Transfer Funds",
+    route: "/load-wallet",
+    label: "Load Wallet",
   },
   {
     imgURL: "/icons/money-send.svg",
-    route: "/payment-send",
+    route: "/load-bank",
+    label: "Load Bank",
+  },
+  {
+    imgURL: "/icons/money-send.svg",
+    route: "/payment-transfer",
     label: "Send Funds",
   },
 ];

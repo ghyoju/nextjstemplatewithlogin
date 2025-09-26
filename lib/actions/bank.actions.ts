@@ -36,7 +36,7 @@ export const getAccounts = async ({ userId }: getAccountsProps) => {
                     institutionId: accountsResponse.data.item.institution_id!,
                 });
 
-                const balanceAmount = await getBalanceAmount(bank.balanceSourceUrl);
+                const balanceAmount = await getBalanceAmount(`${bank.balanceSourceUrl}/balance`);
 
                 const account = {
                     id: accountData.account_id,
@@ -53,6 +53,7 @@ export const getAccounts = async ({ userId }: getAccountsProps) => {
                     balanceAmount: balanceAmount
                 };
 
+                console.log("Each Account: ", account);
                 return account;
             })
         );

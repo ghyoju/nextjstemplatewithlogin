@@ -28,7 +28,7 @@ import { Textarea } from "./ui/textarea";
 
 const formSchema = z.object({
     email: z.string().email("Invalid email address"),
-    name: z.string().min(4, "Transfer note is too short"),
+    note: z.string().min(4, "Transfer note is too short"),
     amount: z.string().min(4, "Amount is too short"),
     senderBank: z.string().min(4, "Please select a valid bank account"),
     sharableId: z.string().min(8, "Please select a valid sharable Id"),
@@ -41,7 +41,7 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
-            name: "",
+            note: "",
             email: "",
             amount: "",
             senderBank: "",
@@ -60,8 +60,8 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
             const senderBank = await getBank({ documentId: data.senderBank });
 
             const transferParams = {
-                sourceFundingSourceUrl: senderBank.fundingSourceUrl,
-                destinationFundingSourceUrl: receiverBank.fundingSourceUrl,
+                sourceFundingSourceUrl: senderBank.balanceSourceUrl,
+                destinationFundingSourceUrl: receiverBank.balanceSourceUrl,
                 amount: data.amount,
             };
             // create transfer
@@ -70,7 +70,7 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
             // create transfer transaction
             if (transfer) {
                 const transaction = {
-                    name: data.name,
+                    note: data.note,
                     amount: parseFloat(data.amount),
                     senderId: senderBank.userId,
                     senderBankId: senderBank.$id,
@@ -115,6 +115,7 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
                                         <BankDropdown
                                             accounts={accounts}
                                             setValue={form.setValue}
+                                            destinationObject="senderBank"
                                             otherStyles="!w-full"
                                         />
                                     </FormControl>
@@ -127,7 +128,7 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
 
                 <FormField
                     control={form.control}
-                    name="name"
+                    name="note"
                     render={({ field }) => (
                         <FormItem className="border-t border-gray-200">
                             <div className="payment-transfer_form-item pb-6 pt-5">

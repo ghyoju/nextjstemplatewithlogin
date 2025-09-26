@@ -1,6 +1,7 @@
 "use server";
 
 import { Client } from "dwolla-v2";
+import { revalidatePath } from "next/cache";
 import { parseStringify } from './../utils';
 
 const getEnvironment = (): "production" | "sandbox" => {
@@ -85,6 +86,8 @@ export const createTransfer = async ({
         value: amount,
       },
     };
+
+    console.log("***************DwollaClient Post: ", requestBody);
     return await dwollaClient
       .post("transfers", requestBody)
       .then((res) => res.headers.get("location"));
@@ -126,7 +129,8 @@ export const getBalanceSourceUrl = async (
       try {
         const fundingSources = fundingSourcesResponse.body._embedded["funding-sources"];
         const balanceSource = fundingSources.find((source: { type: string; }) => source.type === "balance");
-        return balanceSource?._links.balance?.href
+        //return balanceSource?._links.balance?.href
+        return balanceSource?._links.self.href
       } catch (error) {
         console.error('Error accessing balance node:', error);
         return null;
@@ -147,6 +151,20 @@ export const getBalanceAmount = async (
     const balanceResponse = await dwollaClient.get(balanceSourceUrl)
     //console.log('balanceResponse:' + JSON.stringify(balanceResponse))
     return balanceResponse.body.balance.value;
+  } catch (error) {
+    console.error('**************Error Occurred while getting balanceAmount', error)
+  }
+
+};
+
+// Create a Dwolla Balance Source using a Plaid Processor Token
+export const processSimulation = async () => {
+  try {
+    const simulationResponse = await dwollaClient.post("sandbox-simulations", { /* optionally: type: "bank_transfer" etc */ });
+    const body = await simulationResponse.body;
+    console.log('simulationResponse:' + JSON.stringify(simulationResponse))
+    revalidatePath('/')
+    return simulationResponse.body;
   } catch (error) {
     console.error('**************Error Occurred while getting balanceAmount', error)
   }

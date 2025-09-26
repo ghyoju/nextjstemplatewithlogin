@@ -17,6 +17,7 @@ import { formUrlQuery, formatAmount } from "@/lib/utils";
 export const BankDropdown = ({
   accounts = [],
   setValue,
+  destinationObject,
   otherStyles,
 }: BankDropdownProps) => {
   const searchParams = useSearchParams();
@@ -35,7 +36,7 @@ export const BankDropdown = ({
     router.push(newUrl, { scroll: false });
 
     if (setValue) {
-      setValue("senderBank", id);
+      setValue(destinationObject, id);
     }
   };
 

@@ -1,5 +1,5 @@
 import HeaderBox from "@/components/HeaderBox";
-import PaymentTransferForm from "@/components/PaymentTransferForm";
+import LoadBankForm from "@/components/LoadBankForm";
 import { getAccounts } from "@/lib/actions/bank.actions";
 import { getLoggedInUser } from "@/lib/actions/user.actions";
 import React from "react";
@@ -13,9 +13,9 @@ const Send = async () => {
 
   return (
     <section className="payment-transfer">
-      <HeaderBox title="Payment Transfer" subtext="Please provide any specific details or notes related to the payment transver" />
+      <HeaderBox title="Load Bank" subtext="" />
       <section className="size-full pt-5">
-        Payment Send
+        <LoadBankForm accounts={accountsData} />
       </section>
     </section>
   )
