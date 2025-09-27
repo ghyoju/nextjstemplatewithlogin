@@ -53,7 +53,7 @@ export const getAccounts = async ({ userId }: getAccountsProps) => {
                     balanceAmount: balanceAmount
                 };
 
-                console.log("Each Account: ", account);
+                //console.log("Each Account: ", account);
                 return account;
             })
         );
@@ -62,8 +62,11 @@ export const getAccounts = async ({ userId }: getAccountsProps) => {
         const totalCurrentBalance = accounts.reduce((total: any, account: { currentBalance: any; }) => {
             return total + account.currentBalance;
         }, 0);
+        const totalAvailableBalance = accounts.reduce((total: any, account: { availableBalance: any; }) => {
+            return total + account.availableBalance;
+        }, 0);
 
-        return parseStringify({ data: accounts, totalBanks, totalCurrentBalance });
+        return parseStringify({ data: accounts, totalBanks, totalCurrentBalance, totalAvailableBalance });
     } catch (error) {
         console.error("An error occurred while getting the accounts:", error);
     }

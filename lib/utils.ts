@@ -67,6 +67,7 @@ export const formatDateTime = (dateString: Date) => {
 };
 
 export function formatAmount(amount: number): string {
+  console.log('formatAmount:', amount);
   const formatter = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",

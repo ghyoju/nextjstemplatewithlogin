@@ -1,10 +1,12 @@
 import React from 'react'
 import { Button } from './ui/button'
-import { processSimulation } from '@/lib/actions/dwolla.actions'
+import { processDwollaSimulation } from '@/lib/actions/dwolla.actions'
 
 const SimulateSandbox = () => {
+
+
     return (
-        <Button className="bg-bank-gradient" onClick={() => processSimulation()}>
+        <Button className="bg-bank-gradient" onClick={() => processDwollaSimulation()}>
             Simulate Sandbox
         </Button >
     )

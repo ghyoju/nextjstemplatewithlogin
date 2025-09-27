@@ -35,6 +35,7 @@ const Home = async () => {
               accounts={accountsData}
               totalBanks={accounts?.totalBanks}
               totalCurrentBalance={accounts?.totalCurrentBalance}
+              totalAvailableBalance={accounts?.totalAvailableBalance}
             />
 
             <WalletBalanceBox

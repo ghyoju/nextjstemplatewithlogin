@@ -5,13 +5,14 @@ import { ID, Query } from "node-appwrite";
 import { cookies } from "next/headers";
 import { encryptId, extractCustomerIdFromUrl, parseStringify } from './../utils';
 import { createAdminClient, createSessionClient } from "../appwrite";
-import { CountryCode, ProcessorTokenCreateRequest, ProcessorTokenCreateRequestProcessorEnum, Products } from "plaid";
+import { CountryCode, CustomSandboxTransaction, ProcessorTokenCreateRequest, ProcessorTokenCreateRequestProcessorEnum, Products } from "plaid";
 import { plaidClient } from "../plaid";
 import { revalidatePath } from "next/cache";
-import { addFundingSource, createDwollaCustomer, getBalanceSourceUrl } from './dwolla.actions';
+import { addFundingSource, createDwollaCustomer, getBalanceSourceUrl, processDwollaSimulation } from './dwolla.actions';
 
 
 const {
+  APP_SIMULATE_SANDBOX,
   APPWRITE_DATABASE_ID: DATABASE_ID,
   APPWRITE_USER_COLLECTION_ID: USER_COLLECTION_ID,
   APPWRITE_BANK_COLLECTION_ID: BANK_COLLECTION_ID,
@@ -147,7 +148,7 @@ export const createLinkToken = async (user: User) => {
         client_user_id: user.$id
       },
       client_name: `${user.firstName} ${user.lastName}`,
-	  products: ['auth', 'transactions'] as Products[],
+      products: ['auth', 'transactions'] as Products[],
       language: 'en',
       country_codes: ['US'] as CountryCode[],
     }
@@ -205,7 +206,15 @@ export const exchangePublicToken = async ({ publicToken, user }: exchangePublicT
       access_token: accessToken,
     })
 
+
     const accountData = accountResponse.data.accounts[0];
+    /*
+        const fruits = ['apple', 'banana', 'cherry'];
+        for (const fruit of fruits) {
+          console.log(fruit); // Output: apple, banana, cherry
+        }
+          */
+
 
     const request: ProcessorTokenCreateRequest = {
       access_token: accessToken,
@@ -214,7 +223,6 @@ export const exchangePublicToken = async ({ publicToken, user }: exchangePublicT
     }
 
     const processorTokenResponse = await plaidClient.processorTokenCreate(request);
-
     const processorToken = processorTokenResponse.data.processor_token;
 
     const fundingSourceUrl = await addFundingSource({
@@ -226,7 +234,6 @@ export const exchangePublicToken = async ({ publicToken, user }: exchangePublicT
     if (!fundingSourceUrl) throw Error;
 
     const balanceSourceUrl = await getBalanceSourceUrl(user.dwollaCustomerId);
-    console.log('Inside Signup after getBalanceSourceUrl:balanceSourceUrl:' + balanceSourceUrl);
 
     await createBankAccount({
       userId: user.$id,
@@ -299,3 +306,144 @@ export const getBankByAccountId = async ({ accountId }: getBankByAccountIdProps)
     console.log(error)
   }
 }
+
+// Create a Dwolla Balance Source using a Plaid Processor Token
+export const processPlaidSimulation = async (
+  { access_token, amount }: simulatePlaidProps
+
+) => {
+  try {
+    const simulationResponse = await plaidClient.sandboxTransactionsCreate({
+      access_token,
+      transactions: [
+        {
+          amount: parseFloat(amount),
+          date_transacted: new Date().toISOString().split("T")[0],
+          date_posted: new Date().toISOString().split("T")[0],
+          description: "Dwolla Transfer Test",
+        },
+      ],
+    });
+
+    console.log('******************processPlaidSimulation:res:' + JSON.stringify(simulationResponse.data, null, 2));
+
+    const txns = await plaidClient.transactionsGet({
+      access_token: access_token,
+      start_date: "2025-09-01",
+      end_date: "2025-10-30",
+    });
+    console.log(JSON.stringify(txns.data, null, 2));
+
+    return simulationResponse.data;
+
+  } catch (error) {
+    console.error('**************Error Occurred while getting balanceAmount', error)
+  }
+};
+
+
+// Create a Dwolla Balance Source using a Plaid Processor Token
+export const trySimulatingSandbox = async ({ access_token, amount }: simulatePlaidProps) => {
+  try {
+
+    console.log(`******************inside trySimulatingSandbox APP_SIMULATE_SANDBOX: ${APP_SIMULATE_SANDBOX}`);
+
+    if (APP_SIMULATE_SANDBOX !== 'true') {
+      return
+    }
+
+    console.log(`****************** simulating sandBox with accessToken ${access_token}, amount ${amount} `);
+
+    await processDwollaSimulation();
+    await processPlaidSimulation({ access_token, amount });
+
+
+  } catch (error) {
+    console.error('**************Error Occurred while getting balanceAmount', error)
+  }
+};
+
+/*
+
+import { Configuration, PlaidApi, PlaidEnvironments } from 'plaid';
+import axios from 'axios';
+
+const plaidConfig = new Configuration({
+  basePath: PlaidEnvironments.sandbox,
+  baseOptions: {
+    headers: {
+      'PLAID-CLIENT-ID': process.env.PLAID_CLIENT_ID,
+      'PLAID-SECRET': process.env.PLAID_SECRET,
+    },
+  },
+});
+const plaidClient = new PlaidApi(plaidConfig);
+
+export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).end();
+
+  try {
+    const { accessToken, accountId, dwollaSourceId, dwollaDestinationId, amount } = req.body;
+
+    // 1. Create fake Plaid transaction (simulate bank debit)
+    const plaidTx = await plaidClient.sandboxTransactionsCreate({
+      access_token: accessToken,
+      transactions: [
+        {
+          account_id: accountId,
+          date: new Date().toISOString().split('T')[0],
+          amount: amount,
+          description: 'Dwolla Wallet Funding',
+        },
+      ],
+    });
+
+    // 2. Create Dwolla transfer
+    const dwollaRes = await axios.post(
+      'https://api-sandbox.dwolla.com/transfers',
+      {
+        _links: {
+          source: { href: `https://api-sandbox.dwolla.com/funding-sources/${dwollaSourceId}` },
+          destination: { href: `https://api-sandbox.dwolla.com/funding-sources/${dwollaDestinationId}` },
+        },
+        amount: { currency: 'USD', value: amount.toString() },
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${process.env.DWOLLA_AUTH_TOKEN}`,
+          'Content-Type': 'application/json',
+          Accept: 'application/vnd.dwolla.v1.hal+json',
+        },
+      }
+    );
+
+    // 3. Optionally simulate Dwolla settlement → processed
+    // POST https://api-sandbox.dwolla.com/sandbox-simulations
+    await axios.post(
+      'https://api-sandbox.dwolla.com/sandbox-simulations',
+      { 
+        _links: { resource: { href: dwollaRes.headers['location'] } },
+        status: 'processed'
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${process.env.DWOLLA_AUTH_TOKEN}`,
+          'Content-Type': 'application/json'
+        }
+      }
+    );
+
+    return res.status(200).json({
+      plaidSimulation: plaidTx.data,
+      dwollaTransfer: dwollaRes.headers['location'],
+      message: 'Simulated Plaid debit + Dwolla transfer → marked processed.',
+    });
+
+  } catch (err) {
+    console.error(err.response?.data || err.message);
+    return res.status(500).json({ error: 'Simulation failed', details: err.response?.data });
+  }
+}
+
+
+*/

@@ -223,6 +223,7 @@ declare interface TotlaBalanceBoxProps {
   accounts: Account[];
   totalBanks: number;
   totalCurrentBalance: number;
+  totalAvailableBalance: number
 }
 
 
@@ -357,4 +358,10 @@ declare interface getBankProps {
 
 declare interface getBankByAccountIdProps {
   accountId: string;
+}
+
+
+declare interface simulatePlaidProps {
+  access_token: string;
+  amount: string;
 }

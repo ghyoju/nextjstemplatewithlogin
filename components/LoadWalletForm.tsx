@@ -9,7 +9,7 @@ import * as z from "zod";
 
 import { createTransfer } from "@/lib/actions/dwolla.actions";
 import { createTransaction } from "@/lib/actions/transaction.actions";
-import { getBank, getBankByAccountId, getUserInfo } from "@/lib/actions/user.actions";
+import { getBank, getBankByAccountId, getUserInfo, trySimulatingSandbox } from "@/lib/actions/user.actions";
 import { decryptId } from "@/lib/utils";
 
 import { BankDropdown } from "./BankDropdown";
@@ -32,6 +32,24 @@ const formSchema = z.object({
 });
 
 const LoadWalletForm = ({ accounts }: PaymentTransferFormProps) => {
+
+    console.log("Inside LoadWalletForm")
+
+    const {
+        APPWRITE_DATABASE_ID: DATABASE_ID,
+        APPWRITE_USER_COLLECTION_ID: USER_COLLECTION_ID,
+        APPWRITE_BANK_COLLECTION_ID: BANK_COLLECTION_ID,
+        APP_SIMULATE_SANDBOX,
+        NEXT_PUBLIC_APP_SIMULATE_SANDBOX
+    } = process.env
+
+    //console.log("LoadWalletForm process.env: ", process.env);
+    console.log("LoadWalletForm process.env:DATABASE_ID ", DATABASE_ID);
+    console.log("LoadWalletForm process.env:USER_COLLECTION_ID ", USER_COLLECTION_ID);
+    console.log("LoadWalletForm process.env:BANK_COLLECTION_ID ", BANK_COLLECTION_ID);
+    console.log("LoadWalletForm process.env:APP_SIMULATE_SANDBOX ", APP_SIMULATE_SANDBOX);
+    console.log("LoadWalletForm process.env:NEXT_PUBLIC_APP_SIMULATE_SANDBOX ", NEXT_PUBLIC_APP_SIMULATE_SANDBOX);
+
     const router = useRouter();
     const [isLoading, setIsLoading] = useState(false);
 
@@ -64,13 +82,10 @@ const LoadWalletForm = ({ accounts }: PaymentTransferFormProps) => {
                 amount: data.amount,
             };
 
-
             // create transfer
             console.log("Creating transfer with transferdata: ", transferParams);
             const transfer = await createTransfer(transferParams);
             console.log("After Creating transfer: ", transfer);
-
-
 
             // create transfer transaction
             const note = `Loadng balance from ${bank.fundingSourceUrl}`
@@ -86,7 +101,11 @@ const LoadWalletForm = ({ accounts }: PaymentTransferFormProps) => {
                     email: email,
                 };
 
+                console.log("Creating transaction in Database with : ", transaction);
                 const newTransaction = await createTransaction(transaction);
+
+                console.log("trying simulation with  : ", bank.accessToken, data.amount);
+                trySimulatingSandbox({ access_token: bank.accessToken, amount: data.amount });
 
                 if (newTransaction) {
                     form.reset();
@@ -94,10 +113,10 @@ const LoadWalletForm = ({ accounts }: PaymentTransferFormProps) => {
                 }
             }
 
+
         } catch (error) {
             console.error("Submitting create transfer request failed: ", error);
         }
-
 
         setIsLoading(false);
     };

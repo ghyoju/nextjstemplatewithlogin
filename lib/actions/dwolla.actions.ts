@@ -158,7 +158,7 @@ export const getBalanceAmount = async (
 };
 
 // Create a Dwolla Balance Source using a Plaid Processor Token
-export const processSimulation = async () => {
+export const processDwollaSimulation = async () => {
   try {
     const simulationResponse = await dwollaClient.post("sandbox-simulations", { /* optionally: type: "bank_transfer" etc */ });
     const body = await simulationResponse.body;
