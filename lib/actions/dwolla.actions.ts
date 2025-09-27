@@ -162,7 +162,7 @@ export const processDwollaSimulation = async () => {
   try {
     const simulationResponse = await dwollaClient.post("sandbox-simulations", { /* optionally: type: "bank_transfer" etc */ });
     const body = await simulationResponse.body;
-    console.log('simulationResponse:' + JSON.stringify(simulationResponse))
+    console.log('******simulationResponse:' + JSON.stringify(simulationResponse))
     revalidatePath('/')
     return simulationResponse.body;
   } catch (error) {

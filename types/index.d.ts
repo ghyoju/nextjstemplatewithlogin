@@ -341,6 +341,8 @@ declare interface exchangePublicTokenProps {
 declare interface createBankAccountProps {
   accessToken: string;
   userId: string;
+  name: string;
+  subtype: string
   accountId: string;
   bankId: string;
   fundingSourceUrl: string;

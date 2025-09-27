@@ -1,3 +1,4 @@
+import { sensitiveHeaders } from './../../node_modules/@types/node/http2.d';
 'use server'
 
 import { ID, Query } from "node-appwrite";
@@ -162,6 +163,8 @@ export const createLinkToken = async (user: User) => {
 
 export const createBankAccount = async ({ userId,
   bankId,
+  name,
+  subtype,
   accountId,
   accessToken,
   fundingSourceUrl,
@@ -177,6 +180,8 @@ export const createBankAccount = async ({ userId,
       {
         userId,
         bankId,
+        name,
+        subtype,
         accountId,
         accessToken,
         fundingSourceUrl,
@@ -238,6 +243,8 @@ export const exchangePublicToken = async ({ publicToken, user }: exchangePublicT
     await createBankAccount({
       userId: user.$id,
       bankId: itemId,
+      name: accountData.name,
+      subtype: accountData.subtype,
       accountId: accountData.account_id,
       accessToken,
       fundingSourceUrl,
@@ -283,6 +290,59 @@ export const getBank = async ({ documentId }: getBankProps) => {
     )
 
     return parseStringify(banks.documents[0]);
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+export const getAllBanks1 = async () => {
+  try {
+    const { databases } = await createAdminClient();
+
+    const response = await databases.listDocuments(DATABASE_ID!, BANK_COLLECTION_ID!)
+
+
+    return parseStringify(response.documents)
+
+  } catch (error) {
+    console.log(error)
+  }
+}
+
+export const getAllBanks = async () => {
+  try {
+    const { databases } = await createAdminClient();
+
+    const banksRes = await databases.listDocuments(
+      DATABASE_ID!,
+      BANK_COLLECTION_ID!
+    );
+
+    // 2. Get all user documents
+    const usersRes = await databases.listDocuments(
+      DATABASE_ID!,
+      USER_COLLECTION_ID!
+    );
+
+    const users = usersRes.documents;
+
+    // 3. Map users into an object for quick lookup
+    const userMap = users.reduce((acc: any, user: any) => {
+      acc[user.username] = user;
+      return acc;
+    }, {});
+
+    // 4. Populate user info into each bank
+    const populatedBanks = banksRes.documents.map((bank: any) => {
+      return {
+        ...bank,
+        user: userMap[bank.username] || null,
+      };
+    });
+
+    console.log("Populated Banks:", JSON.stringify(populatedBanks, null, 2));
+    return parseStringify(populatedBanks);
+
   } catch (error) {
     console.log(error)
   }

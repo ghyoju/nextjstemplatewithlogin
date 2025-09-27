@@ -1,4 +1,5 @@
 import HeaderBox from "@/components/HeaderBox";
+import RecentTransactions from "@/components/RecentTransactions";
 import RightSidebar from "@/components/RightSidebar";
 import TotalBalanceBox from "@/components/TotalBalanceBox";
 import WalletBalanceBox from "@/components/WalletBalanceBox";
@@ -7,16 +8,18 @@ import { getLoggedInUser } from "@/lib/actions/user.actions";
 import { Wallet } from "lucide-react";
 import React from "react";
 
-const Home = async () => {
+const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
+
+  const currentPage = Number(page as string) || 1;
   const loggedIn = await getLoggedInUser();
   if (!loggedIn) return
-  const accounts = await getAccounts({ userId: loggedIn.$id })
-  if (!accounts) return
-  const accountsData = accounts?.data
-  const appwriteItemId = accountsData[0].appwriteItemId
-
+  const accounts = await getAccounts({
+    userId: loggedIn.$id
+  })
+  if (!accounts) return;
+  const accountsData = accounts?.data;
+  const appwriteItemId = (id as string) || accountsData[0]?.appwriteItemId;
   const account = await getAccount({ appwriteItemId })
-
   //console.log({ accounts, accountsData })
 
   return (
@@ -42,7 +45,14 @@ const Home = async () => {
               walletBalance={accountsData[0].balanceAmount}
             />
           </header>
-          TRANSACTIONS
+          <RecentTransactions
+            accounts={accountsData}
+            transactions={account?.transactions}
+            appwriteItemId={appwriteItemId}
+            page={currentPage}
+          />
+
+
         </div>
         {/* <RightSidebar
           user={loggedIn}
@@ -51,7 +61,7 @@ const Home = async () => {
         /> */}
 
       </section>
-      good morning
+
     </>
   );
 };

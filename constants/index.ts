@@ -4,6 +4,12 @@ export const sidebarLinks = [
     route: "/",
     label: "Home",
   },
+  {
+    imgURL: "/icons/dollar-circle.svg",
+    route: "/all-banks",
+    label: "All Banks",
+  },
+
   // {
   //   imgURL: "/icons/dollar-circle.svg",
   //   route: "/my-banks",

@@ -53,7 +53,7 @@ export const getAccounts = async ({ userId }: getAccountsProps) => {
                     balanceAmount: balanceAmount
                 };
 
-                //console.log("Each Account: ", account);
+                console.log("Each Account: ", account);
                 return account;
             })
         );
@@ -95,7 +95,10 @@ export const getAccount = async ({ appwriteItemId }: getAccountProps) => {
         const transferTransactions = transferTransactionsData.documents.map(
             (transferData: Transaction) => ({
                 id: transferData.$id,
-                name: transferData.name!,
+                //name: transferData.name!,
+                name: transferData.name == undefined
+                    ? (transferData.category && transferData.category.includes('Transfer') ? 'Transfer' : transferData.name)
+                    : transferData.name,
                 amount: transferData.amount!,
                 date: transferData.$createdAt,
                 paymentChannel: transferData.channel,
@@ -103,6 +106,7 @@ export const getAccount = async ({ appwriteItemId }: getAccountProps) => {
                 type: transferData.senderBankId === bank.$id ? "debit" : "credit",
             })
         );
+        console.log("Transfer Transactions: ", transferTransactions);
 
         // get institution info from plaid
         const institution = await getInstitution({
@@ -177,7 +181,9 @@ export const getTransactions = async ({
 
             transactions = response.data.added.map((transaction) => ({
                 id: transaction.transaction_id,
-                name: transaction.name,
+                name: transaction.name == undefined
+                    ? (transaction.category && transaction.category.includes('Transfer') ? 'Transfer' : transaction.name)
+                    : transaction.name,
                 paymentChannel: transaction.payment_channel,
                 type: transaction.payment_channel,
                 accountId: transaction.account_id,
