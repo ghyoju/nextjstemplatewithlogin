@@ -340,7 +340,7 @@ export const getAllBanks = async () => {
       };
     });
 
-    console.log("Populated Banks:", JSON.stringify(populatedBanks, null, 2));
+    //console.log("Populated Banks:", JSON.stringify(populatedBanks, null, 2));
     return parseStringify(populatedBanks);
 
   } catch (error) {
@@ -397,7 +397,7 @@ export const processPlaidSimulation = async (
     return simulationResponse.data;
 
   } catch (error) {
-    console.error('**************Error Occurred while getting balanceAmount', error)
+    console.error('**************Error Occurred while performing PlaidSimulation ', error)
   }
 };
 
@@ -419,7 +419,7 @@ export const trySimulatingSandbox = async ({ access_token, amount }: simulatePla
 
 
   } catch (error) {
-    console.error('**************Error Occurred while getting balanceAmount', error)
+    console.error('**************Error Occurred while performing All Simulaiton', error)
   }
 };
 

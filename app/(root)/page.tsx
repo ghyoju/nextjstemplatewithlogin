@@ -22,14 +22,11 @@ const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
   const accountsData = accounts?.data;
   const appwriteItemId = (id as string) || accountsData[0]?.appwriteItemId;
   const account = await getAccount({ appwriteItemId })
-  console.log({ accounts, accountsData })
   const banks = await getBanks({ userId: loggedIn.$id })
-  const balanceUrl = `banks[0]?.balanceSourceUrl/balance`
+  const balanceUrl = `${banks[0]?.balanceSourceUrl}/balance`
+  console.log("FROM HOME-page.tsx getting balanceamount with balanceUrl: ", balanceUrl);
   const balanceAmount = await getBalanceAmount(balanceUrl);
-
   const transactions = await getTransactionsByUserId({ userId: loggedIn.$id })
-
-  console.log({ transactions })
 
   if (!transactions) return;
 

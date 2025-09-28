@@ -50,12 +50,7 @@ const LoadWalletForm = ({ accounts }: PaymentTransferFormProps) => {
 
             const bank = await getBank({ documentId: data.bank });
 
-            console.log("Selected bank: ", bank);
-
-            console.log("Data: ", bank.fundingSourceUrl, bank.balanceSourceUrl, data.amount);
-
             if (!bank) throw new Error("Bank not found");
-
 
             // create transfer params
             const transferParams = {
@@ -66,12 +61,8 @@ const LoadWalletForm = ({ accounts }: PaymentTransferFormProps) => {
 
 
             // create transfer
-            console.log("Creating transfer with transferdata: ", transferParams);
             const transfer = await createTransfer(transferParams);
-            console.log("After Creating transfer: ", transfer);
-
-
-
+            
             // create transfer transaction
             const note = `Loadng bank ${bank.fundingSourceUrl}`
             const email = 'get.email@from.db'

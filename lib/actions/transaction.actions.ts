@@ -13,7 +13,7 @@ const {
 
 export const createTransaction = async (transaction: CreateTransactionProps) => {
   try {
-    console.log('Creating transaction:', transaction);
+    //console.log('Creating transaction:', transaction);
     const { databases } = await createAdminClient();
     const newTransaction = await databases.createDocument(
       DATABASE_ID!,
@@ -67,10 +67,7 @@ export const getTransactionsByUserId = async ({ userId }: getTransactionsByUserI
 
     const { databases } = await createAdminClient();
 
-    //const balanceAmount = await getBalanceAmount(`${bank.balanceSourceUrl}/balance`);
-
-
-    console.log("Getting transactions for userId:", userId);
+    //console.log("Getting transactions for userId:", userId);
     const senderTransactions = await databases.listDocuments(
       DATABASE_ID!,
       TRANSACTION_COLLECTION_ID!,
@@ -78,7 +75,7 @@ export const getTransactionsByUserId = async ({ userId }: getTransactionsByUserI
     )
     //console.log("senderTransactions:", senderTransactions);
     const populatedSenderTransactions = await populateTransactionsUserAndBank(senderTransactions);
-    console.log("populatedSenderTransactions:", populatedSenderTransactions);
+    //console.log("populatedSenderTransactions:", populatedSenderTransactions);
     const receiverTransactions = await databases.listDocuments(
       DATABASE_ID!,
       TRANSACTION_COLLECTION_ID!,
@@ -86,7 +83,7 @@ export const getTransactionsByUserId = async ({ userId }: getTransactionsByUserI
     );
     //console.log("receiverTransactions:", receiverTransactions);
     const populatedReceiverTransactions = await populateTransactionsUserAndBank(receiverTransactions);
-    console.log("populatedReceiverTransactions:", populatedReceiverTransactions);
+    ///console.log("populatedReceiverTransactions:", populatedReceiverTransactions);
 
     const allTransactions = [...populatedSenderTransactions, ...populatedReceiverTransactions];
     const uniqueTransactions = Array.from(new Map(allTransactions.map(item => [item.$id, item])).values());
@@ -98,7 +95,7 @@ export const getTransactionsByUserId = async ({ userId }: getTransactionsByUserI
       return acc;
     }, {});
 
-    console.log("groupedByCategory:", groupedByCategory);
+    //console.log("groupedByCategory:", groupedByCategory);
 
     const transactions = {
       total: senderTransactions.total + receiverTransactions.total,
@@ -133,8 +130,6 @@ export const populateTransactionsUserAndBank = async (transactions: Models.Docum
   try {
     const { databases } = await createAdminClient();
 
-    console.log("1. Populating transactions:", transactions);
-
     const banks = await databases.listDocuments(
       DATABASE_ID!,
       BANK_COLLECTION_ID!
@@ -162,7 +157,7 @@ export const populateTransactionsUserAndBank = async (transactions: Models.Docum
       };
     });
 
-    console.log("1. Populated transactions:", populatedTransactions);
+    //console.log("1. Populated transactions:", populatedTransactions);
     return parseStringify(populatedTransactions);
 
   } catch (error) {

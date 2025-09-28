@@ -33,23 +33,6 @@ const formSchema = z.object({
 
 const LoadWalletForm = ({ accounts }: PaymentTransferFormProps) => {
 
-    console.log("Inside LoadWalletForm")
-
-    const {
-        APPWRITE_DATABASE_ID: DATABASE_ID,
-        APPWRITE_USER_COLLECTION_ID: USER_COLLECTION_ID,
-        APPWRITE_BANK_COLLECTION_ID: BANK_COLLECTION_ID,
-        APP_SIMULATE_SANDBOX,
-        NEXT_PUBLIC_APP_SIMULATE_SANDBOX
-    } = process.env
-
-    //console.log("LoadWalletForm process.env: ", process.env);
-    console.log("LoadWalletForm process.env:DATABASE_ID ", DATABASE_ID);
-    console.log("LoadWalletForm process.env:USER_COLLECTION_ID ", USER_COLLECTION_ID);
-    console.log("LoadWalletForm process.env:BANK_COLLECTION_ID ", BANK_COLLECTION_ID);
-    console.log("LoadWalletForm process.env:APP_SIMULATE_SANDBOX ", APP_SIMULATE_SANDBOX);
-    console.log("LoadWalletForm process.env:NEXT_PUBLIC_APP_SIMULATE_SANDBOX ", NEXT_PUBLIC_APP_SIMULATE_SANDBOX);
-
     const router = useRouter();
     const [isLoading, setIsLoading] = useState(false);
 
@@ -67,10 +50,6 @@ const LoadWalletForm = ({ accounts }: PaymentTransferFormProps) => {
         try {
 
             const bank = await getBank({ documentId: data.bank });
-
-            console.log("Selected bank: ", bank);
-
-            console.log("Data: ", bank.fundingSourceUrl, bank.balanceSourceUrl, data.amount);
 
             if (!bank) throw new Error("Bank not found");
 
@@ -102,7 +81,6 @@ const LoadWalletForm = ({ accounts }: PaymentTransferFormProps) => {
                     category: 'LoadWallet',
                 };
 
-                console.log("Creating transaction in Database with : ", transaction);
                 const newTransaction = await createTransaction(transaction);
 
                 console.log("trying simulation with  : ", bank.accessToken, data.amount);

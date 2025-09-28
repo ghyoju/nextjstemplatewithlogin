@@ -35,7 +35,7 @@ export const getAccounts = async ({ userId }: getAccountsProps) => {
                 const institution = await getInstitution({
                     institutionId: accountsResponse.data.item.institution_id!,
                 });
-
+                console.log("FROM banks.actions.ts-<accounts getting balanceamount with balanceUrl: ", `${bank.balanceSourceUrl}/balance`);
                 const balanceAmount = await getBalanceAmount(`${bank.balanceSourceUrl}/balance`);
 
                 const account = {
@@ -53,7 +53,7 @@ export const getAccounts = async ({ userId }: getAccountsProps) => {
                     balanceAmount: balanceAmount
                 };
 
-                console.log("Each Account: ", account);
+                //console.log("Each Account: ", account);
                 return account;
             })
         );
@@ -106,7 +106,7 @@ export const getAccount = async ({ appwriteItemId }: getAccountProps) => {
                 type: transferData.senderBankId === bank.$id ? "debit" : "credit",
             })
         );
-        console.log("Transfer Transactions: ", transferTransactions);
+        //console.log("Transfer Transactions: ", transferTransactions);
 
         // get institution info from plaid
         const institution = await getInstitution({

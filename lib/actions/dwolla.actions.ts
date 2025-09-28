@@ -154,7 +154,6 @@ export const getBalanceAmount = async (
   } catch (error) {
     console.error('**************Error Occurred while getting balanceAmount', error)
   }
-
 };
 
 // Create a Dwolla Balance Source using a Plaid Processor Token
@@ -166,7 +165,7 @@ export const processDwollaSimulation = async () => {
     revalidatePath('/')
     return simulationResponse.body;
   } catch (error) {
-    console.error('**************Error Occurred while getting balanceAmount', error)
+    console.error('**************Error Occurred while performing DwollaSimulation', error)
   }
 
 };
