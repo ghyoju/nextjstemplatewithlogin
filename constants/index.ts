@@ -31,11 +31,11 @@ export const sidebarLinks = [
     route: "/all-banks",
     label: "All Banks",
   },
-  {
-    imgURL: "/icons/transaction.svg",
-    route: "/transaction-history",
-    label: "Transaction History",
-  },
+  // {
+  //   imgURL: "/icons/transaction.svg",
+  //   route: "/transaction-history",
+  //   label: "Transaction History",
+  // },
 ];
 
 // good_user / good_password - Bank of America
