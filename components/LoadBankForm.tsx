@@ -73,7 +73,7 @@ const LoadWalletForm = ({ accounts }: PaymentTransferFormProps) => {
 
 
             // create transfer transaction
-            const note = `Loadng balance from ${bank.fundingSourceUrl}`
+            const note = `Loadng bank ${bank.fundingSourceUrl}`
             const email = 'get.email@from.db'
             if (transfer) {
                 const transaction = {
@@ -84,6 +84,7 @@ const LoadWalletForm = ({ accounts }: PaymentTransferFormProps) => {
                     receiverId: bank.userId,
                     receiverBankId: bank.$id,
                     email: email,
+                    category: 'LoadBank',
                 };
 
                 const newTransaction = await createTransaction(transaction);
@@ -165,10 +166,10 @@ const LoadWalletForm = ({ accounts }: PaymentTransferFormProps) => {
                     <Button type="submit" className="payment-transfer_btn">
                         {isLoading ? (
                             <>
-                                <Loader2 size={20} className="animate-spin" /> &nbsp; Sending...
+                                <Loader2 size={20} className="animate-spin" /> &nbsp; Loading...
                             </>
                         ) : (
-                            "Loading Wallet"
+                            "Loading Bank"
                         )}
                     </Button>
                 </div>

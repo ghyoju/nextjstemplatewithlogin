@@ -131,6 +131,7 @@ export function getAccountTypeColors(type: AccountTypes) {
   }
 }
 
+/*
 export function countTransactionCategories(
   transactions: Transaction[]
 ): CategoryCount[] {
@@ -169,6 +170,7 @@ export function countTransactionCategories(
 
   return aggregatedCategories;
 }
+*/
 
 export function extractCustomerIdFromUrl(url: string) {
   // Split the URL string by '/'

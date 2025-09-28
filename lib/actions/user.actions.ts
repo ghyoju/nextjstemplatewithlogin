@@ -39,6 +39,8 @@ export const signIn = async ({ email, password }: signInProps) => {
   try {
     const { account } = await createAdminClient();
     const session = await account.createEmailPasswordSession(email, password);
+    console.log("  ***************  signin session created", session);
+
     cookies().set("appwrite-session", session.secret, {
       path: "/",
       httpOnly: true,
@@ -47,6 +49,8 @@ export const signIn = async ({ email, password }: signInProps) => {
     });
 
     const user = await getUserInfo({ userId: session.userId })
+    console.log("  ***************  user from database", user);
+
     return parseStringify(user)
 
   } catch (error) {
@@ -61,19 +65,20 @@ export const signUp = async (userData: SignUpParams) => {
   try {
     const { account, databases, tablesDB } = await createAdminClient();
     newUserAccount = await account.create(ID.unique(), userData.email, userData.password, `${userData.firstName} ${userData.lastName}`);
-
+    console.log("  ***************  signup user created:", newUserAccount);
     if (!newUserAccount) throw new Error('Error creating user')
 
     const dwollaCustomerUrl = await createDwollaCustomer({
       ...userData,
       type: 'personal'
     })
+    console.log("  ***************  signup dwollaCustomerUrl created:", dwollaCustomerUrl);
 
     if (!newUserAccount) throw new Error('Error creating DWOLLA customer')
 
     const dwollaCustomerId = extractCustomerIdFromUrl(dwollaCustomerUrl!);
 
-    console.log("signup newUserAccount.$id", newUserAccount.$id);
+    console.log("  ***************  signup newUserAccount.$id", newUserAccount.$id);
     const newUser = await databases.createDocument(
       '68b88aef001aa4af447c',
       'users',
@@ -85,24 +90,7 @@ export const signUp = async (userData: SignUpParams) => {
       }
     )
 
-    /*
-    try {
-      const newUser = await tablesDB.createRow({
-        databaseId: '68b05f1200353f1ec07c',
-        tableId: 'users',
-        rowId: ID.unique(),
-        data: {
-          ...userData,
-          userId: newUserAccount.$id,
-          dwollaCustomerId, dwollaCustomerUrl
-        },
-      });
-      console.log('Inside Signup after creating bank');
-    } catch (error) {
-      console.error('Error occurred while creating row', error)
-    }*/
-
-
+    console.log("  ***************  signup db user created:", newUser);
     const session = await account.createEmailPasswordSession(userData.email, userData.password);
     cookies().set("appwrite-session", session.secret, {
       path: "/",
@@ -172,6 +160,18 @@ export const createBankAccount = async ({ userId,
   sharableId }: createBankAccountProps) => {
   try {
     const { databases } = await createAdminClient();
+
+    console.log('Creating BankAccount with:', {
+      userId,
+      bankId,
+      name,
+      subtype,
+      accountId,
+      accessToken,
+      fundingSourceUrl,
+      balanceSourceUrl,
+      sharableId
+    });
 
     const { bankAccount } = await databases.createDocument(
       '68b88aef001aa4af447c',
@@ -328,7 +328,7 @@ export const getAllBanks = async () => {
 
     // 3. Map users into an object for quick lookup
     const userMap = users.reduce((acc: any, user: any) => {
-      acc[user.username] = user;
+      acc[user.$id] = user;
       return acc;
     }, {});
 
@@ -336,7 +336,7 @@ export const getAllBanks = async () => {
     const populatedBanks = banksRes.documents.map((bank: any) => {
       return {
         ...bank,
-        user: userMap[bank.username] || null,
+        user: userMap[bank.userId] || null,
       };
     });
 
@@ -507,3 +507,20 @@ export default async function handler(req, res) {
 
 
 */
+
+/*
+try {
+  const newUser = await tablesDB.createRow({
+    databaseId: '68b05f1200353f1ec07c',
+    tableId: 'users',
+    rowId: ID.unique(),
+    data: {
+      ...userData,
+      userId: newUserAccount.$id,
+      dwollaCustomerId, dwollaCustomerUrl
+    },
+  });
+  console.log('Inside Signup after creating bank');
+} catch (error) {
+  console.error('Error occurred while creating row', error)
+}*/

@@ -4,7 +4,9 @@ import RightSidebar from "@/components/RightSidebar";
 import TotalBalanceBox from "@/components/TotalBalanceBox";
 import WalletBalanceBox from "@/components/WalletBalanceBox";
 import { getAccount, getAccounts } from "@/lib/actions/bank.actions";
-import { getLoggedInUser } from "@/lib/actions/user.actions";
+import { getBalanceAmount } from "@/lib/actions/dwolla.actions";
+import { getTransactionsByUserId } from "@/lib/actions/transaction.actions";
+import { getBanks, getLoggedInUser } from "@/lib/actions/user.actions";
 import { Wallet } from "lucide-react";
 import React from "react";
 
@@ -20,7 +22,16 @@ const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
   const accountsData = accounts?.data;
   const appwriteItemId = (id as string) || accountsData[0]?.appwriteItemId;
   const account = await getAccount({ appwriteItemId })
-  //console.log({ accounts, accountsData })
+  console.log({ accounts, accountsData })
+  const banks = await getBanks({ userId: loggedIn.$id })
+  const balanceUrl = `banks[0]?.balanceSourceUrl/balance`
+  const balanceAmount = await getBalanceAmount(balanceUrl);
+
+  const transactions = await getTransactionsByUserId({ userId: loggedIn.$id })
+
+  console.log({ transactions })
+
+  if (!transactions) return;
 
   return (
     <>
@@ -34,20 +45,23 @@ const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
               subtext="Access and Manage your account and transactions efficiently"
             />
 
-            <TotalBalanceBox
+            {/* <TotalBalanceBox
               accounts={accountsData}
               totalBanks={accounts?.totalBanks}
               totalCurrentBalance={accounts?.totalCurrentBalance}
               totalAvailableBalance={accounts?.totalAvailableBalance}
-            />
+            /> */}
 
             <WalletBalanceBox
-              walletBalance={accountsData[0].balanceAmount}
+              walletBalance={balanceAmount || "0.00"}
             />
           </header>
           <RecentTransactions
             accounts={accountsData}
-            transactions={account?.transactions}
+            transactions={transactions.documents}
+            loadWalletTransactions={transactions.loadWallet}
+            loadBankTransactions={transactions.loadBank}
+            transferTransactions={transactions.transfer}
             appwriteItemId={appwriteItemId}
             page={currentPage}
           />

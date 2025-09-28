@@ -4,21 +4,12 @@ export const sidebarLinks = [
     route: "/",
     label: "Home",
   },
-  {
-    imgURL: "/icons/dollar-circle.svg",
-    route: "/all-banks",
-    label: "All Banks",
-  },
+
 
   // {
   //   imgURL: "/icons/dollar-circle.svg",
   //   route: "/my-banks",
   //   label: "My Banks",
-  // },
-  // {
-  //   imgURL: "/icons/transaction.svg",
-  //   route: "/transaction-history",
-  //   label: "Transaction History",
   // },
   {
     imgURL: "/icons/money-send.svg",
@@ -33,7 +24,17 @@ export const sidebarLinks = [
   {
     imgURL: "/icons/money-send.svg",
     route: "/payment-transfer",
-    label: "Send Funds",
+    label: "Transfer",
+  },
+  {
+    imgURL: "/icons/dollar-circle.svg",
+    route: "/all-banks",
+    label: "All Banks",
+  },
+  {
+    imgURL: "/icons/transaction.svg",
+    route: "/transaction-history",
+    label: "Transaction History",
   },
 ];
 

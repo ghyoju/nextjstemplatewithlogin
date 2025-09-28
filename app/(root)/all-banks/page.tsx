@@ -26,7 +26,6 @@ const AllBanks = async () => {
                 {bank.user ? (
                   <div className="mt-2 pl-4 border-l-2 border-gray-300">
                     <p className="font-medium">User Details:</p>
-                    <p>UserId: {bank.user.userId}</p>
                     <p>Username: {bank.user.firstName}  {bank.user.lastName}</p>
                     <p>Email: {bank.user.email}</p>
                   </div>

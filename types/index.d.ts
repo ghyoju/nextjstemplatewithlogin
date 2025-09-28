@@ -249,6 +249,9 @@ declare interface SiderbarProps {
 declare interface RecentTransactionsProps {
   accounts: Account[];
   transactions: Transaction[];
+  loadWalletTransactions: [],
+  loadBankTransactions: [],
+  transferTransactions: [],
   appwriteItemId: string;
   page: number;
 }
@@ -263,6 +266,11 @@ declare interface CategoryBadgeProps {
 }
 
 declare interface TransactionTableProps {
+  transactions: Transaction[];
+}
+
+declare interface TransactionForLoadingTableProps {
+  category: string;
   transactions: Transaction[];
 }
 
@@ -318,10 +326,14 @@ declare interface CreateTransactionProps {
   receiverId: string;
   receiverBankId: string;
   email: string;
+  category: string;
 }
 
 declare interface getTransactionsByBankIdProps {
   bankId: string;
+}
+declare interface getTransactionsByUserIdProps {
+  userId: string;
 }
 
 declare interface signInProps {

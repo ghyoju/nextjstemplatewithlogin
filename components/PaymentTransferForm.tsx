@@ -77,6 +77,7 @@ const PaymentTransferForm = ({ accounts }: PaymentTransferFormProps) => {
                     receiverId: receiverBank.userId,
                     receiverBankId: receiverBank.$id,
                     email: data.email,
+                    category: 'Transfer',
                 };
 
                 const newTransaction = await createTransaction(transaction);
