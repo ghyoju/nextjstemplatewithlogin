@@ -80,7 +80,7 @@ export const signUp = async (userData: SignUpParams) => {
 
     console.log("  ***************  signup newUserAccount.$id", newUserAccount.$id);
     const newUser = await databases.createDocument(
-      '68b88aef001aa4af447c',
+      DATABASE_ID!,
       'users',
       ID.unique(),
       {
@@ -149,7 +149,8 @@ export const createLinkToken = async (user: User) => {
   }
 }
 
-export const createBankAccount = async ({ userId,
+export const createBankAccount = async ({ 
+  userId,
   bankId,
   name,
   subtype,
@@ -174,7 +175,7 @@ export const createBankAccount = async ({ userId,
     });
 
     const { bankAccount } = await databases.createDocument(
-      '68b88aef001aa4af447c',
+      DATABASE_ID!,
       'banks',
       ID.unique(),
       {
