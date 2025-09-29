@@ -23,7 +23,7 @@ const Sidebar = ({ user }: SiderbarProps) => {
             alt="Transmittal Logo"
           />
 
-          <h1 className="sidebar-logo">Transmittal</h1>
+        <h1 className="sidebar-logo">Transmittal</h1>
         </Link>
         {sidebarLinks.map((item) => {
           const isActive =

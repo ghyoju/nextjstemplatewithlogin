@@ -20,6 +20,7 @@ export default async function RootLayout({
   return (
     <main className="flex h-screen w-full font-inter">
       <Sidebar user={loggedIn} />
+
       <div className="full size-full flex-col">
         <div className="root-layout">
           <Image
@@ -28,6 +29,9 @@ export default async function RootLayout({
             height={34}
             width={34}
           />
+          <h1 className="text-left text-26 font-ibm-plex-serif font-bold text-black-1">
+            Transmittal
+          </h1>
           <MobileNav user={loggedIn} />
         </div>
         {children}

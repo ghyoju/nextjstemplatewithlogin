@@ -101,6 +101,13 @@ const config = {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },
+      fontSize: {
+        8: "8px",
+        9: "9px",
+        10: "10px",
+        11: "11px",
+        12: "12px",
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],
