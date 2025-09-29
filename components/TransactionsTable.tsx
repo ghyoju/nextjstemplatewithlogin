@@ -32,9 +32,7 @@ const TransactionsTable = ({ transactions }: TransactionTableProps) => {
       <TableHeader className="bg-[#f9fafb]">
         <TableRow>
           <TableHead className="px-2">Sender</TableHead>
-          <TableHead className="px-2">SenderBank</TableHead>
           <TableHead className="px-2">Receiver</TableHead>
-          <TableHead className="px-2">ReceiverBank</TableHead>
           <TableHead className="px-2">Amount</TableHead>
           <TableHead className="px-2">Status</TableHead>
           <TableHead className="px-2">Date</TableHead>
@@ -55,15 +53,8 @@ const TransactionsTable = ({ transactions }: TransactionTableProps) => {
                 {t.sender}
               </TableCell>
               <TableCell className="pl-2 pr-10">
-                {t.senderBank}
-              </TableCell>
-              <TableCell className="pl-2 pr-10">
                 {t.receiver}
               </TableCell>
-              <TableCell className="pl-2 pr-10">
-                {t.receiverBank}
-              </TableCell>
-
 
               <TableCell className={`pl-2 pr-10 font-semibold ${isDebit || amount[0] === '-' ?
                 'text-[#f04438]'

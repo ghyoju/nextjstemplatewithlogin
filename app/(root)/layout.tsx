@@ -28,7 +28,7 @@ export default async function RootLayout({
             height={34}
             width={34}
           />
-          <h1 className="text-left text-26 font-ibm-plex-serif font-bold text-black-1">
+          <h1 className="text-center text-26 font-ibm-plex-serif font-bold text-black-1">
             Transmittal
           </h1>
           <MobileNav user={loggedIn} />
