@@ -46,7 +46,7 @@ const TransactionsForLoadingTable = ({ category, transactions }: TransactionForL
           const isCredit = t.type === 'credit';
 
           return (
-            <TableRow key={t.id} className={`${isDebit || amount[0] === '-' ? 'bg-[#FFFBFA]' : 'bg-[#F6FEF9]'} !over:bg-none !border-b-DEFAULT`}>
+            <TableRow key={t.$id} className={`${isDebit || amount[0] === '-' ? 'bg-[#FFFBFA]' : 'bg-[#F6FEF9]'} !over:bg-none !border-b-DEFAULT`}>
 
               {category === 'LoadWallet' ? (
                 <TableCell className="pl-2 pr-10">

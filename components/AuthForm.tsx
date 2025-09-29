@@ -77,6 +77,7 @@ const AuthForm = ({ type }: { type: string }) => {
         const loggeduserIn = await getLoggedInUser();
         setUser(loggeduserIn);
 
+        console.log("FROM AUTHFORM - signIn pushing to main ");
         if (response) router.push("/");
       }
     } catch (error) {

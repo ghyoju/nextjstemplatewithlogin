@@ -7,12 +7,12 @@ import { Pagination } from './Pagination'
 import TransactionsForLoadingTable from './TransactionsTableForLoading'
 
 const RecentTransactions = ({
-  accounts,
+  //accounts,
   transactions = [],
   loadWalletTransactions = [],
   loadBankTransactions = [],
   transferTransactions = [],
-  appwriteItemId,
+  //appwriteItemId,
   page = 1,
 }: RecentTransactionsProps) => {
   const rowsPerPage = 10;
@@ -31,12 +31,7 @@ const RecentTransactions = ({
       {(loadWalletTransactions.length > 0) ? (<>
         <header className="flex items-center justify-between">
           <h2 className="recent-transactions-label">Recent Load Wallet Transactions</h2>
-          <Link
-            href={`/transaction-history/?id=${appwriteItemId}`}
-            className="view-all-btn"
-          >
-            View all
-          </Link>
+
         </header>
         <TransactionsForLoadingTable category="LoadWallet" transactions={loadWalletTransactions} />
       </>
@@ -46,12 +41,7 @@ const RecentTransactions = ({
       {(loadBankTransactions.length > 0) ? (<>
         <header className="flex items-center justify-between">
           <h2 className="recent-transactions-label">Recent Load Bank Transactions</h2>
-          <Link
-            href={`/transaction-history/?id=${appwriteItemId}`}
-            className="view-all-btn"
-          >
-            View all
-          </Link>
+
         </header>
         <TransactionsForLoadingTable category="LoadBank" transactions={loadBankTransactions} />
       </>
@@ -61,12 +51,6 @@ const RecentTransactions = ({
       {(transferTransactions.length > 0) ? (<>
         <header className="flex items-center justify-between">
           <h2 className="recent-transactions-label">Recent Transfer transactions</h2>
-          <Link
-            href={`/transaction-history/?id=${appwriteItemId}`}
-            className="view-all-btn"
-          >
-            View all
-          </Link>
         </header>
         <TransactionsTable transactions={transferTransactions} />
       </>

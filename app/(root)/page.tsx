@@ -8,7 +8,7 @@ import { getBalanceAmount } from "@/lib/actions/dwolla.actions";
 import { getTransactionsByUserId } from "@/lib/actions/transaction.actions";
 import { getBanks, getLoggedInUser } from "@/lib/actions/user.actions";
 import { Wallet } from "lucide-react";
-import React from "react";
+import React, { Suspense } from "react";
 
 const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
 
@@ -23,7 +23,9 @@ const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
   const appwriteItemId = (id as string) || accountsData[0]?.appwriteItemId;
   const account = await getAccount({ appwriteItemId })
   const banks = await getBanks({ userId: loggedIn.$id })
-  const balanceUrl = `${banks[0]?.balanceSourceUrl}/balance`
+  if (!banks) return;
+
+  const balanceUrl = banks && `${banks[0]?.balanceSourceUrl}/balance`
   console.log("FROM HOME-page.tsx getting balanceamount with balanceUrl: ", balanceUrl);
   const balanceAmount = await getBalanceAmount(balanceUrl);
   const transactions = await getTransactionsByUserId({ userId: loggedIn.$id })
@@ -32,46 +34,49 @@ const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
 
   return (
     <>
-      <section className="home">
-        <div className="home-content">
-          <header className="home-header">
-            <HeaderBox
-              type="greeting"
-              title="Welcome"
-              user={loggedIn?.firstName || "Guest"}
-              subtext="Access and Manage your account and transactions efficiently"
-            />
+      <Suspense fallback={<div>Loading main page...</div>}>
 
-            {/* <TotalBalanceBox
+        <section className="home">
+          <div className="home-content">
+            <header className="home-header">
+              <HeaderBox
+                type="greeting"
+                title="Welcome"
+                user={loggedIn?.firstName || "Guest"}
+                subtext="Access and Manage your account and transactions efficiently"
+              />
+
+              {/* <TotalBalanceBox
               accounts={accountsData}
               totalBanks={accounts?.totalBanks}
               totalCurrentBalance={accounts?.totalCurrentBalance}
               totalAvailableBalance={accounts?.totalAvailableBalance}
             /> */}
 
-            <WalletBalanceBox
-              walletBalance={balanceAmount || "0.00"}
+              <WalletBalanceBox
+                walletBalance={balanceAmount || "0.00"}
+              />
+            </header>
+            <RecentTransactions
+              //accounts={accountsData}
+              transactions={transactions.documents}
+              loadWalletTransactions={transactions.loadWallet}
+              loadBankTransactions={transactions.loadBank}
+              transferTransactions={transactions.transfer}
+              //appwriteItemId={appwriteItemId}
+              page={currentPage}
             />
-          </header>
-          <RecentTransactions
-            accounts={accountsData}
-            transactions={transactions.documents}
-            loadWalletTransactions={transactions.loadWallet}
-            loadBankTransactions={transactions.loadBank}
-            transferTransactions={transactions.transfer}
-            appwriteItemId={appwriteItemId}
-            page={currentPage}
-          />
 
 
-        </div>
-        {/* <RightSidebar
+          </div>
+          {/* <RightSidebar
           user={loggedIn}
           transactions={accounts?.transactions}
           banks={accountsData?.slice(0, 2)}
         /> */}
 
-      </section>
+        </section>
+      </Suspense>
 
     </>
   );

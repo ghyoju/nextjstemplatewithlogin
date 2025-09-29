@@ -35,7 +35,7 @@ export const getAccounts = async ({ userId }: getAccountsProps) => {
                 const institution = await getInstitution({
                     institutionId: accountsResponse.data.item.institution_id!,
                 });
-                console.log("FROM banks.actions.ts-<accounts getting balanceamount with balanceUrl: ", `${bank.balanceSourceUrl}/balance`);
+
                 const balanceAmount = await getBalanceAmount(`${bank.balanceSourceUrl}/balance`);
 
                 const account = {
