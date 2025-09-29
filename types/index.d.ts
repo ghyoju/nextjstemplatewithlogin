@@ -247,12 +247,12 @@ declare interface SiderbarProps {
 }
 
 declare interface RecentTransactionsProps {
-  accounts: Account[];
+  //accounts: Account[];
   transactions: Transaction[];
   loadWalletTransactions: [],
   loadBankTransactions: [],
   transferTransactions: [],
-  appwriteItemId: string;
+  //appwriteItemId: string;
   page: number;
 }
 
