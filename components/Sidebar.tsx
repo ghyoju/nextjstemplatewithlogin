@@ -7,8 +7,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
 import Footer from "./Footer";
-import PlaidLink from "./PlaidLink";
-import SimulateSandbox from "./SimulateSandbox";
 
 const Sidebar = ({ user }: SiderbarProps) => {
   const pathName = usePathname();
@@ -20,10 +18,10 @@ const Sidebar = ({ user }: SiderbarProps) => {
             height={30}
             width={30}
             src="/icons/logo.svg"
-            alt="Transmittal Logo"
+            alt="TemapateWithLogin Logo"
           />
 
-          <h1 className="sidebar-logo">Transmittal</h1>
+          <h1 className="sidebar-logo">Template</h1>
         </Link>
         {sidebarLinks.map((item) => {
           const isActive =
@@ -52,8 +50,6 @@ const Sidebar = ({ user }: SiderbarProps) => {
             </Link>
           );
         })}
-        {/* {<PlaidLink user={user} />} */}
-        <SimulateSandbox />
 
 
       </nav>

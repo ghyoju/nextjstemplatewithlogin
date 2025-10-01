@@ -18,7 +18,6 @@ import Footer from "./Footer";
 
 
 import { cn } from "@/lib/utils";
-import PlaidLink from "./PlaidLink";
 
 const MobileNav = ({ user }: MobileNavProps) => {
   const pathName = usePathname();
@@ -44,10 +43,10 @@ const MobileNav = ({ user }: MobileNavProps) => {
               height={30}
               width={30}
               src="/icons/logo.svg"
-              alt="Transmittal Logo"
+              alt="TemapateWithLogin Logo"
             />
             <h1 className="text-26 text-left justify-start font-ibm-plex-serif font-bold text-black-1">
-              Transmittal
+              Template
             </h1>
           </Link>
           <div className="mobilenav-sheet">
@@ -88,7 +87,6 @@ const MobileNav = ({ user }: MobileNavProps) => {
                     </SheetClose>
                   );
                 })}
-                <PlaidLink user={user} />
               </nav>
             </SheetClose>
             <Footer user={user} type="mobile" />

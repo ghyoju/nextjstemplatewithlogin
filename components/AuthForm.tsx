@@ -22,7 +22,6 @@ import { authFormSchema } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
 import { getLoggedInUser, signIn, signUp } from "@/lib/actions/user.actions";
 import { useRouter } from "next/navigation";
-import PlaidLink from "./PlaidLink";
 
 const formSchema = z.object({
   username: z.string().min(2, {
@@ -66,6 +65,7 @@ const AuthForm = ({ type }: { type: string }) => {
         };
 
         const newUser = await signUp(userData);
+        console.log("FROM AUTHFORM - signUp newUser", newUser);
         setUser(newUser);
       } else {
 
@@ -76,8 +76,7 @@ const AuthForm = ({ type }: { type: string }) => {
         //setUser(response);
         const loggeduserIn = await getLoggedInUser();
         setUser(loggeduserIn);
-
-        console.log("FROM AUTHFORM - signIn pushing to main ");
+        console.log("FROM AUTHFORM - signIn newUser", loggeduserIn);
         if (response) router.push("/");
       }
     } catch (error) {
@@ -95,10 +94,10 @@ const AuthForm = ({ type }: { type: string }) => {
             height={30}
             width={30}
             src="/icons/logo.svg"
-            alt="Transmittal Logo"
+            alt="TemapateWithLogin Logo"
           />
           <h1 className="text-26 font-ibm-plex-serif font-bold text-black-1">
-            Transmittal
+            TemapateWithLogin
           </h1>
         </Link>
         <div className="flex flex-col gap-1 md:gap-3">
@@ -114,7 +113,7 @@ const AuthForm = ({ type }: { type: string }) => {
       </header>
       {user && type !== "sign-in" ? (
         <div className="flex flex-col gap-4">
-          <PlaidLink user={user} variant="primary" />
+          Hello, {user.name}! Your account has been created. Please sign
         </div>
       ) : (
         <>

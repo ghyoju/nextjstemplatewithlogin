@@ -12,8 +12,8 @@ const ibmPlexSerif = IBM_Plex_Serif({
 })
 
 export const metadata: Metadata = {
-  title: "Transmittal",
-  description: "Transmittal is a modern banking/remittance platform for everyone.",
+  title: "TemapateWithLogin",
+  description: "TemapateWithLogin.",
   icons: {
     icon: '/icons/logo.svg'
   }
