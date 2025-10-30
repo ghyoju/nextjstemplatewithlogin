@@ -67,6 +67,7 @@ const AuthForm = ({ type }: { type: string }) => {
         const newUser = await signUp(userData);
         console.log("FROM AUTHFORM - signUp newUser", newUser);
         setUser(newUser);
+        if (newUser) router.push("/");
       } else {
 
         const response = await signIn({

@@ -1,20 +1,15 @@
-import { sensitiveHeaders } from './../../node_modules/@types/node/http2.d';
 'use server'
 
 import { ID, Query } from "node-appwrite";
-//import { createAdminClient, createSessionClient } from "../appwrite";
 import { cookies } from "next/headers";
-import { encryptId, extractCustomerIdFromUrl, parseStringify } from './../utils';
+import { parseStringify } from './../utils';
 import { createAdminClient, createSessionClient } from "../appwrite";
-import { CountryCode, CustomSandboxTransaction, ProcessorTokenCreateRequest, ProcessorTokenCreateRequestProcessorEnum, Products } from "plaid";
-import { plaidClient } from "../plaid";
-import { revalidatePath } from "next/cache";
+
 
 
 const {
   APPWRITE_DATABASE_ID: DATABASE_ID,
   APPWRITE_USER_COLLECTION_ID: USER_COLLECTION_ID,
-  APPWRITE_BANK_COLLECTION_ID: BANK_COLLECTION_ID,
 } = process.env
 
 export const getUserInfo = async ({ userId }: getUserInfoProps) => {
@@ -39,7 +34,9 @@ export const signIn = async ({ email, password }: signInProps) => {
     const session = await account.createEmailPasswordSession(email, password);
     console.log("  ***************  signin session created", session);
 
-    cookies().set("appwrite-session", session.secret, {
+    const cookieStore = await cookies();
+    
+    cookieStore.set("appwrite-session", session.secret, {
       path: "/",
       httpOnly: true,
       sameSite: "strict",
@@ -69,7 +66,8 @@ export const signUp = async (userData: SignUpParams) => {
 
     //console.log("  ***************  signup db user created:", newUser);
     const session = await account.createEmailPasswordSession(userData.email, userData.password);
-    cookies().set("appwrite-session", session.secret, {
+    const cookieStore = await cookies();
+    cookieStore.set("appwrite-session", session.secret, {
       path: "/",
       httpOnly: true,
       sameSite: "strict",
@@ -97,7 +95,8 @@ export async function getLoggedInUser() {
 export async function logoutAccount() {
   try {
     const { account } = await createSessionClient();
-    cookies().delete('appwwrite-session');
+    const cookieStore = await cookies();
+    cookieStore.delete('appwwrite-session');
     await account.deleteSession('current');
   } catch (error) {
     console.error('An error occurred while logout:', error)

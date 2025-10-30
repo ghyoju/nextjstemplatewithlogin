@@ -4,16 +4,24 @@ import { Client, Account, Databases, Users, TablesDB } from "node-appwrite";
 import { cookies } from "next/headers";
 
 export async function createSessionClient() {
+
+  const cookieStore = await cookies();               // ← await
+  const session = cookieStore.get('appwrite-session')?.value;
+
   const client = new Client()
     .setEndpoint(process.env.APPWRITE_ENDPOINT!)
     .setProject(process.env.APPWRITE_PROJECT!);
 
-  const session = await cookies().get("appwrite-session");
-  if (!session || !session.value) {
-    throw new Error("No session");
-  }
+  //const session = await cookies().get("appwrite-session");
+  //if (!session || !session.value) {
+  //  throw new Error("No session");
+ // }
 
-  client.setSession(session.value);
+  //client.setSession(session.value);
+
+  if (session) {
+    client.setSession(session);
+  }
 
   return {
     get account() {

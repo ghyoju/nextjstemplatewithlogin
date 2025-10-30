@@ -1,11 +1,9 @@
 import HeaderBox from "@/components/HeaderBox";
-import { getBanks, getLoggedInUser } from "@/lib/actions/user.actions";
-import { Wallet } from "lucide-react";
+import { getLoggedInUser } from "@/lib/actions/user.actions";
 import React, { Suspense } from "react";
 
-const Home = async ({ searchParams: { id, page } }: SearchParamProps) => {
+const Home = async () => {
 
-  const currentPage = Number(page as string) || 1;
   const loggedIn = await getLoggedInUser();
   if (!loggedIn) return
 
